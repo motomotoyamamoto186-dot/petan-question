@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ペタンク競技規則 演習（口頭試問・ランダム5択）</title>
+  <title>ペタンク競技規則 1問1答演習（実戦口頭試問・5択口頭試問）</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -60,7 +60,7 @@
     }
     .option-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 12px;
       margin-bottom: 20px;
     }
@@ -262,13 +262,13 @@
     <div id="startScreen" class="card">
       <p class="section-title">1. 出題形式を選択してください</p>
       <div class="option-grid">
-        <div class="option-box selected" id="format-oral" onclick="selectFormat('oral')">
-          <strong>口頭試問形式</strong>
-          <span>1問ずつ口頭や頭の中で答え、模範解答・裁定ポイントを確認します。</span>
+        <div class="option-box selected" id="format-challenge" onclick="selectFormat('challenge')">
+          <strong>実戦 口頭試問チャレンジ</strong>
+          <span>選択肢なしで口頭・頭の中で即答し、模範解答と裁定ポイントを確認します。</span>
         </div>
-        <div class="option-box" id="format-choice" onclick="selectFormat('choice')">
-          <strong>ランダム5択問題</strong>
-          <span>1問ずつ5つの選択肢から回答し、その場で正誤と解説を確認します。</span>
+        <div class="option-box" id="format-oral5" onclick="selectFormat('oral5')">
+          <strong>5択口頭試問</strong>
+          <span>5つの選択肢を参考に口頭で回答を組み立て、正誤と解説を確認します。</span>
         </div>
       </div>
 
@@ -287,7 +287,7 @@
     <!-- 1問ずつ出題する演習画面 -->
     <div id="playScreen" class="hidden">
       <div class="top-bar">
-        <span class="badge" id="modeBadge">口頭試問形式</span>
+        <span class="badge" id="modeBadge">実戦 口頭試問チャレンジ</span>
         <span class="badge" id="progressBadge">1 / 10 問目</span>
         <button type="button" class="btn btn-outline" style="padding:6px 12px; font-size:0.82rem;" onclick="backToStart()">設定を選び直す</button>
       </div>
@@ -300,14 +300,17 @@
 
         <p class="q-text" id="qText"></p>
 
-        <div id="oralArea" class="hidden">
+        <div id="challengeArea" class="hidden">
           <div class="oral-prompt">
-            口頭または頭の中で回答を組み立ててから、下のボタンを押して模範解答を確認してください。
+            【実戦チャレンジ】条文・数値・裁定の根拠を口頭で答えてから、模範解答を確認してください。
           </div>
-          <button type="button" class="btn btn-primary" id="revealOralBtn" onclick="revealOralAnswer()">模範解答を見る</button>
+          <button type="button" class="btn btn-primary" id="revealChallengeBtn" onclick="revealChallengeAnswer()">模範解答を見る</button>
         </div>
 
-        <div id="choiceArea" class="hidden">
+        <div id="oral5Area" class="hidden">
+          <div class="oral-prompt">
+            【5択口頭試問】選択肢を参考に口頭で理由を説明したうえで、当てはまる選択肢を選んでください。
+          </div>
           <div class="choices" id="choicesList"></div>
           <button type="button" class="btn btn-primary" id="checkChoiceBtn" onclick="checkChoiceAnswer()">この選択肢で回答する</button>
         </div>
@@ -347,7 +350,8 @@
     const RULE_QUESTIONS = [
       {
         article: "第2条・第2条a（公認ボールの規格と不正ボール）",
-        question: "公認ボールの規格（11歳以下の特例・寸法・重量）と、改造ボールに関する抗議・ペナルティについて説明してください。",
+        challengeQuestion: "公認ボールの通常サイズ・重量と11歳以下特例、さらに改造ボールに対する処分および第3メーヌ以降の根拠のない改造抗議のペナルティを答えてください。",
+        choiceQuestion: "公認ボールの規格および不正ボールに関する記述として、正しいものはどれか。",
         choices: [
           "11歳以下の競技者専用大会では、承認ラベル付きであれば直径65mm・重さ600gのボールを使用できる。",
           "公認ボールの直径は7.00cm以上8.05cm以下、重さは600g以上850g以下でなければならない。",
@@ -361,7 +365,8 @@
       },
       {
         article: "第3条・第5条（ビュットおよびテラン・レーン）",
-        question: "ビュットの規格と、時間制限ありの試合におけるエンドラインの扱いについて説明してください。",
+        challengeQuestion: "ビュットの規格（直径・重量・磁石不可）と、時間制限ありの試合においてエンドラインとなるラインの範囲を答えてください。",
+        choiceQuestion: "ビュットの規格およびテラン・レーンの規定として、正しいものはどれか。",
         choices: [
           "時間制限ありの競技を区画されたレーンで行う場合、レーンを区切るすべてのラインがエンドライン（無効となる境界線）となる。",
           "ビュットは木製または合成樹脂製で、直径28mm（許容差±2mm）、重さ10g〜20gでなければならない。",
@@ -375,7 +380,8 @@
       },
       {
         article: "第6条（競技開始とサークルに関する規則）",
-        question: "サークルの設置条件（障害物・他サークル・ビュットとの距離や直径）と、ビュット投球権のルールを述べてください。",
+        challengeQuestion: "サークルの設置条件（障害物・他サークル・ビュットとの距離や直径）と、最初のビュット投球が無効だった場合の処理を答えてください。",
+        choiceQuestion: "サークルの設置・使用およびビュットの投球権に関する記述として、正しいものはどれか。",
         choices: [
           "サークルは、あらゆる障害物から1mを超えて離し、使用中の他のサークルやビュットからは少なくとも1.5m離して描くか置かなければならない。",
           "地面にサークルを描く場合、直径は40cm以上60cm以下でなければならない。",
@@ -389,7 +395,8 @@
       },
       {
         article: "第7条（投げられたビュットの有効距離）",
-        question: "ジュニア・シニアにおける投げられたビュットの有効距離と、レーン側面のラインに関する規定を説明してください。",
+        challengeQuestion: "ジュニア・シニアにおける投げられたビュットの有効距離（サークル内縁から）と、レーン側面のラインからの最低距離規定の有無を答えてください。",
+        choiceQuestion: "投げられたビュットが有効となる条件について、正しいものはどれか。",
         choices: [
           "ジュニアおよびシニアの競技では、サークルの内縁からビュットまでの距離が6m以上10m以下でなければならない。",
           "ビュットは、あらゆる障害物およびレーンのエンドラインだけでなく、レーン側面のラインからも50cm以上離れていなければならない。",
@@ -403,7 +410,8 @@
       },
       {
         article: "第9条（メーヌ中の無効ビュット）",
-        question: "メーヌ中にビュットが無効ビュットになる場合と、ボールによって隠れただけのビュットの扱いを説明してください。",
+        challengeQuestion: "メーヌ中にビュットが無効ビュットになる主な場合と、他のボールに隠れてサークルから見えなくなっただけのビュットの扱いを答えてください。",
+        choiceQuestion: "メーヌの途中でビュットが「無効ビュット」となるケースとして、誤っているものはどれか。",
         choices: [
           "動いたビュットが正規のテラン内にあるものの、他のボールに完全に隠れてサークルから見えなくなった場合。",
           "ビュットが正規のテランの境界線またはエンドラインを真上から見て完全に越え、無効区域に入った場合（その後テラン内に戻った場合も含む）。",
@@ -417,7 +425,8 @@
       },
       {
         article: "第10条・第16条（障害物の移動とボールの投球）",
-        question: "ビュット投球者の着地点確認や穴埋めの可否、および最終球投球時の禁止事項を説明してください。",
+        challengeQuestion: "ビュット投球者の着地点確認や穴埋めの可否、および最終球を投げる際にもう一方の手にボールを持つことの可否を答えてください。",
+        choiceQuestion: "メーヌ中のテラン整地およびボールの投球方法に関する記述として、正しいものはどれか。",
         choices: [
           "ビュットを投げようとする競技者は、自分のボールの1つで地面を3回まで叩いて着地点を確かめることができる。",
           "これからボールを投げる競技者またはそのパートナーは、以前のボールが作った穴を埋めることは一切禁止されている。",
@@ -431,7 +440,8 @@
       },
       {
         article: "第14条・第15条（無効ビュットの処理と止められたビュット）",
-        question: "メーヌ中にビュットが無効になった場合の残球数による処理と、弾かれたビュットが無効区域を通過して戻った場合の扱いを述べてください。",
+        challengeQuestion: "メーヌ中にビュットが無効になった場合の残球数による処理と、弾かれたビュットが一度無効区域に入ってテラン内に戻った場合の扱いを答えてください。",
+        choiceQuestion: "ビュットが無効になった場合、または弾かれたビュットが止められた場合の処理として、正しいものはどれか。",
         choices: [
           "両チームに残球がある状態でビュットが無効になった場合、そのメーヌは不成立となり、前のメーヌの得点チームまたはくじ勝ちチームが次のビュットを投げる。",
           "片方のチームのみに残球がある状態でビュットが無効になった場合、そのメーヌは不成立となり両チームとも無得点となる。",
@@ -445,7 +455,8 @@
       },
       {
         article: "第19条・第20条（無効球と止められたボール）",
-        question: "投げられたボールを味方競技者が偶然止めた場合と、相手チームが次のボールを投げた後の無効球の扱いを説明してください。",
+        challengeQuestion: "投げられたボールを味方競技者が偶然止めた場合の扱いと、無効球を取り除く前に相手チームが次のボールを投げた場合の扱いを答えてください。",
+        choiceQuestion: "無効球および動いているボールが止められた場合の扱いとして、正しいものはどれか。",
         choices: [
           "投げられたボールが、そのボールが属するチームの競技者によって偶然止められるか進路を逸らされた場合、そのボールは無効球となる。",
           "無効区域に入って無効球となったボールが、その後テラン内に戻って静止し、相手チームが次のボールを投げた後であっても、審判は無効球として取り除かなければならない。",
@@ -459,7 +470,8 @@
       },
       {
         article: "第25条〜第29条（計測および等距離のボール）",
-        question: "計測中に競技者がビュットや係争ボールを動かした場合の処分と、両チーム残球ありで最接近ボールが等距離になった場合の投球順を述べてください。",
+        challengeQuestion: "計測中に競技者がビュットや係争ボールを動かした場合の処分と、両チーム残球ありで最接近ボールが等距離になった場合に次に投げるチームを答えてください。",
+        choiceQuestion: "ポイントの計測およびビュットから等距離にあるボールの扱いとして、正しいものはどれか。",
         choices: [
           "計測中に競技者がビュットまたは係争中のボールを動かしてしまった場合、その競技者のチームはそのポイントを失う。",
           "計測を行う責任は、原則として直前にボールを投げたチームの相手チームにある。",
@@ -473,7 +485,8 @@
       },
       {
         article: "第24条・2023年5月FIPJP通達・第35条（規則違反の投球と罰則）",
-        question: "2023年5月のFIPJP通達における「ポイント保持中の投球」の扱いと、第35条のカード（黄・橙・赤）の意味を説明してください。",
+        challengeQuestion: "2023年5月のFIPJP通達における「ポイント保持中の投球」の扱いと、第35条の黄・橙・赤カードの意味を答えてください。",
+        choiceQuestion: "規則違反の投球、ポイント保持中の投球、および第35条の罰則に関する記述として、正しいものはどれか。",
         choices: [
           "2023年5月のFIPJP会長決定（通達）に基づき、すでに自チームがポイントを保持している状態でボールを投げた場合、審判による追加の制裁は科されない。",
           "2023年5月のFIPJP通達においても、ポイントを保持している状態で投げたボールは規則違反として必ず無効球にしなければならない。",
@@ -487,7 +500,8 @@
       },
       {
         article: "第32条・第33条（欠席・遅刻に関する罰則）",
-        question: "抽選発表後の遅刻による1点罰則の猶予時間（通常・時間制限試合）と、第1メーヌが「開始」したとされる時点を説明してください。",
+        challengeQuestion: "抽選発表後の遅刻による1点罰則の猶予時間（通常・時間制限試合）と、第1メーヌが「開始」したとされる時点を答えてください。",
+        choiceQuestion: "競技者またはチームの欠席・遅刻に関する規定として、正しいものはどれか。",
         choices: [
           "組み合わせ抽選結果の発表から15分経過してもテランに現れないチームには1点のペナルティが相手に与えられ、時間制限試合ではこの猶予時間が5分に短縮される。",
           "試合の開始または再開から15分以内に競技エリアに現れないチームは、その時点で大会から失格となる。",
@@ -501,7 +515,8 @@
       },
       {
         article: "第39条・第40条・第41条（服装・禁止事項およびジュリーの裁定）",
-        question: "競技中の喫煙・携帯電話の禁止と服装規定、およびジュリーの人数構成と議長の権限について説明してください。",
+        challengeQuestion: "競技中の喫煙・携帯電話の禁止と服装・靴の規定、およびジュリーの構成人数と議長の決定票について答えてください。",
+        choiceQuestion: "競技中の禁止事項、服装規定、およびジュリーの構成に関する記述として、正しいものはどれか。",
         choices: [
           "競技中の喫煙（電子タバコを含む）および携帯電話の使用は禁止されており、審判の警告後も従わない場合は大会から除外される。",
           "安全上の理由からつま先とかかとが完全に覆われた靴の着用が求められるが、猛暑時には上半身裸でプレーすることも例外的に認められる。",
@@ -574,7 +589,8 @@
         const distractors = shuffle(ARTICLES_LIST.filter((_, i) => i !== idx)).slice(0, 4);
         return {
           article: "条文名称クイズ",
-          question: `FIPJP競技規則「${target.num}」の名称として正しいものはどれですか？（口頭試問では条文名を答えてください）`,
+          challengeQuestion: `FIPJP競技規則「${target.num}」の名称を口頭で答えてください。`,
+          choiceQuestion: `FIPJP競技規則「${target.num}」の名称として正しいものはどれですか？`,
           choices: [target.title, ...distractors.map(d => d.title)],
           answer: 0,
           modelAnswer: `正解：${target.title}`,
@@ -585,7 +601,7 @@
 
     const TITLE_QUESTIONS = buildTitleQuestions();
 
-    let selectedFormat = "oral";
+    let selectedFormat = "challenge";
     let selectedScope = "all";
     let sessionQuestions = [];
     let currentIndex = 0;
@@ -593,8 +609,8 @@
 
     function selectFormat(fmt) {
       selectedFormat = fmt;
-      document.getElementById("format-oral").classList.toggle("selected", fmt === "oral");
-      document.getElementById("format-choice").classList.toggle("selected", fmt === "choice");
+      document.getElementById("format-challenge").classList.toggle("selected", fmt === "challenge");
+      document.getElementById("format-oral5").classList.toggle("selected", fmt === "oral5");
     }
 
     function selectScope(sc) {
@@ -633,8 +649,8 @@
       sessionStates = sessionQuestions.map(() => ({
         answered: false,
         selectedChoiceIdx: null,
-        oralRevealed: false,
-        selfResult: null // 'ok' | 'retry'
+        challengeRevealed: false,
+        selfResult: null
       }));
 
       currentIndex = 0;
@@ -650,33 +666,34 @@
       const total = sessionQuestions.length;
 
       document.getElementById("modeBadge").textContent =
-        selectedFormat === "oral" ? "口頭試問形式" : "ランダム5択問題";
+        selectedFormat === "challenge" ? "実戦 口頭試問チャレンジ" : "5択口頭試問";
       document.getElementById("progressBadge").textContent = `${currentIndex + 1} / ${total} 問目`;
       document.getElementById("qNumberText").textContent = `第 ${currentIndex + 1} 問`;
       document.getElementById("qArticleText").textContent = q.article;
-      document.getElementById("qText").textContent = q.question;
+      document.getElementById("qText").textContent =
+        selectedFormat === "challenge" ? q.challengeQuestion : q.choiceQuestion;
 
-      const oralArea = document.getElementById("oralArea");
-      const choiceArea = document.getElementById("choiceArea");
+      const challengeArea = document.getElementById("challengeArea");
+      const oral5Area = document.getElementById("oral5Area");
       const answerPanel = document.getElementById("answerPanel");
       const selfCheckRow = document.getElementById("selfCheckRow");
 
       answerPanel.classList.remove("show");
 
-      if (selectedFormat === "oral") {
-        oralArea.classList.remove("hidden");
-        choiceArea.classList.add("hidden");
+      if (selectedFormat === "challenge") {
+        challengeArea.classList.remove("hidden");
+        oral5Area.classList.add("hidden");
         selfCheckRow.classList.remove("hidden");
-        document.getElementById("revealOralBtn").disabled = st.oralRevealed;
+        document.getElementById("revealChallengeBtn").disabled = st.challengeRevealed;
 
-        if (st.oralRevealed) {
+        if (st.challengeRevealed) {
           document.getElementById("modelAnswerText").textContent = q.modelAnswer;
           document.getElementById("explanationText").textContent = q.explanation;
           answerPanel.classList.add("show");
         }
       } else {
-        oralArea.classList.add("hidden");
-        choiceArea.classList.remove("hidden");
+        challengeArea.classList.add("hidden");
+        oral5Area.classList.remove("hidden");
         selfCheckRow.classList.add("hidden");
 
         const list = document.getElementById("choicesList");
@@ -716,11 +733,11 @@
         currentIndex === total - 1 ? "結果を見る" : "次の問題 →";
     }
 
-    function revealOralAnswer() {
+    function revealChallengeAnswer() {
       const q = sessionQuestions[currentIndex];
       const st = sessionStates[currentIndex];
-      st.oralRevealed = true;
-      document.getElementById("revealOralBtn").disabled = true;
+      st.challengeRevealed = true;
+      document.getElementById("revealChallengeBtn").disabled = true;
       document.getElementById("modelAnswerText").textContent = q.modelAnswer;
       document.getElementById("explanationText").textContent = q.explanation;
       document.getElementById("answerPanel").classList.add("show");

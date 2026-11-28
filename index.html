@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ペタンク競技規則 5択演習（条文内容＋条文名称）</title>
+  <title>ペタンク競技規則 演習（口頭試問・ランダム5択）</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -11,6 +11,7 @@
       --primary: #1b4965;
       --primary-light: #e8f1f5;
       --accent: #2b9348;
+      --warn: #d97706;
       --danger: #c1121f;
       --text: #1f2933;
       --muted: #616e7c;
@@ -22,7 +23,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
     header {
       background: var(--primary);
@@ -32,114 +33,164 @@
     }
     header h1 {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
     }
     header p {
       margin: 4px 0 0;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       opacity: 0.9;
     }
     .container {
-      max-width: 820px;
-      margin: 20px auto 40px;
+      max-width: 760px;
+      margin: 22px auto 48px;
       padding: 0 16px;
     }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: space-between;
-      align-items: center;
+    .card {
       background: var(--card);
-      padding: 12px 16px;
-      border-radius: 10px;
       border: 1px solid var(--border);
-      margin-bottom: 18px;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     }
-    .mode-bar {
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin: 0 0 10px;
+    }
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .option-box {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+    }
+    .option-box:hover {
+      border-color: #829ab1;
+      background: #f8fafc;
+    }
+    .option-box.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .option-box strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: var(--primary);
+    }
+    .option-box span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .scope-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 22px;
+    }
+    .scope-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .scope-btn.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn:hover:not(:disabled) { opacity: 0.88; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warn { background: var(--warn); color: #fff; }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
       margin-bottom: 14px;
     }
     .badge {
       background: var(--primary-light);
       color: var(--primary);
       font-weight: bold;
-      padding: 4px 10px;
-      border-radius: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
       font-size: 0.85rem;
     }
-    .btn {
-      border: none;
-      border-radius: 8px;
-      padding: 9px 15px;
-      font-size: 0.9rem;
-      font-weight: bold;
-      cursor: pointer;
-      transition: opacity 0.15s;
-    }
-    .btn:hover { opacity: 0.88; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-outline {
-      background: #fff;
-      color: var(--primary);
-      border: 1.5px solid var(--primary);
-    }
-    .btn-mode {
-      background: #fff;
-      color: var(--muted);
-      border: 1.5px solid var(--border);
-    }
-    .btn-mode.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .q-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
-    .q-header {
+    .q-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
     .q-num {
       font-weight: bold;
       color: var(--primary);
-      font-size: 0.95rem;
     }
     .q-art {
       font-size: 0.8rem;
-      color: var(--muted);
       background: #f0f4f8;
-      padding: 2px 8px;
-      border-radius: 4px;
+      color: var(--muted);
+      padding: 3px 9px;
+      border-radius: 5px;
     }
     .q-text {
+      font-size: 1.08rem;
       font-weight: bold;
-      margin: 0 0 12px;
-      font-size: 1rem;
+      margin: 0 0 16px;
+    }
+    .oral-prompt {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: #78350f;
+      margin-bottom: 16px;
     }
     .choices {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
+      margin-bottom: 16px;
     }
     .choice-label {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border: 1.5px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s;
     }
@@ -160,81 +211,143 @@
       background: #fde8e8;
       border-color: var(--danger);
     }
-    .explanation {
+    .answer-panel {
       display: none;
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 8px;
+      margin-top: 16px;
+      padding: 15px;
+      border-radius: 10px;
       background: #f8fafc;
       border-left: 4px solid var(--primary);
-      font-size: 0.9rem;
     }
-    .explanation.show { display: block; }
-    .result-box {
-      display: none;
-      background: var(--card);
-      border: 2px solid var(--primary);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 20px;
-      text-align: center;
-    }
-    .result-box.show { display: block; }
-    .score-big {
-      font-size: 1.8rem;
+    .answer-panel.show { display: block; }
+    .model-answer {
       font-weight: bold;
       color: var(--primary);
-      margin: 6px 0;
+      margin-bottom: 8px;
     }
-    .footer-actions {
+    .self-check-row {
       display: flex;
-      gap: 12px;
-      justify-content: center;
-      margin-top: 24px;
+      gap: 10px;
+      margin-top: 12px;
     }
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .summary-box {
+      text-align: center;
+    }
+    .summary-score {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin: 10px 0;
+    }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
   <header>
-    <h1>ペタンク競技規則 5択演習（10問一括採点）</h1>
+    <h1>ペタンク競技規則 1問1答演習</h1>
     <p>FIPJP公式規則（2020年12月版）＋ 2023年5月通達 準拠</p>
   </header>
 
   <div class="container">
-    <div class="mode-bar">
-      <button class="btn btn-mode active" id="mode-all" onclick="setMode('all')">ミックス出題（内容＋条文名）</button>
-      <button class="btn btn-mode" id="mode-rule" onclick="setMode('rule')">条文内容のみ</button>
-      <button class="btn btn-mode" id="mode-title" onclick="setMode('title')">第○条の名称のみ</button>
-    </div>
+    <!-- スタート選択画面 -->
+    <div id="startScreen" class="card">
+      <p class="section-title">1. 出題形式を選択してください</p>
+      <div class="option-grid">
+        <div class="option-box selected" id="format-oral" onclick="selectFormat('oral')">
+          <strong>口頭試問形式</strong>
+          <span>1問ずつ口頭や頭の中で答え、模範解答・裁定ポイントを確認します。</span>
+        </div>
+        <div class="option-box" id="format-choice" onclick="selectFormat('choice')">
+          <strong>ランダム5択問題</strong>
+          <span>1問ずつ5つの選択肢から回答し、その場で正誤と解説を確認します。</span>
+        </div>
+      </div>
 
-    <div class="toolbar">
-      <span class="badge" id="statusBadge">全10問 ・ 未採点</span>
-      <div style="display:flex; gap:8px;">
-        <button class="btn btn-outline" onclick="resetQuiz(false)">同じ10問をやり直す</button>
-        <button class="btn btn-primary" onclick="resetQuiz(true)">別の10問を出題</button>
+      <p class="section-title">2. 出題範囲を選択してください</p>
+      <div class="scope-row">
+        <button type="button" class="scope-btn selected" id="scope-all" onclick="selectScope('all')">ミックス（内容＋第○条の名称）</button>
+        <button type="button" class="scope-btn" id="scope-rule" onclick="selectScope('rule')">条文内容のみ</button>
+        <button type="button" class="scope-btn" id="scope-title" onclick="selectScope('title')">第○条の名称のみ</button>
+      </div>
+
+      <div style="text-align:center;">
+        <button type="button" class="btn btn-primary" style="min-width:220px;" onclick="startSession()">この設定で1問目を開始</button>
       </div>
     </div>
 
-    <div id="resultBox" class="result-box">
-      <div>採点結果</div>
-      <div class="score-big" id="scoreText">0 / 10 問正解</div>
-      <div id="scoreComment" style="font-size:0.9rem; color:var(--muted);"></div>
+    <!-- 1問ずつ出題する演習画面 -->
+    <div id="playScreen" class="hidden">
+      <div class="top-bar">
+        <span class="badge" id="modeBadge">口頭試問形式</span>
+        <span class="badge" id="progressBadge">1 / 10 問目</span>
+        <button type="button" class="btn btn-outline" style="padding:6px 12px; font-size:0.82rem;" onclick="backToStart()">設定を選び直す</button>
+      </div>
+
+      <div class="card" id="questionCard">
+        <div class="q-meta">
+          <span class="q-num" id="qNumberText">第 1 問</span>
+          <span class="q-art" id="qArticleText">条文</span>
+        </div>
+
+        <p class="q-text" id="qText"></p>
+
+        <div id="oralArea" class="hidden">
+          <div class="oral-prompt">
+            口頭または頭の中で回答を組み立ててから、下のボタンを押して模範解答を確認してください。
+          </div>
+          <button type="button" class="btn btn-primary" id="revealOralBtn" onclick="revealOralAnswer()">模範解答を見る</button>
+        </div>
+
+        <div id="choiceArea" class="hidden">
+          <div class="choices" id="choicesList"></div>
+          <button type="button" class="btn btn-primary" id="checkChoiceBtn" onclick="checkChoiceAnswer()">この選択肢で回答する</button>
+        </div>
+
+        <div class="answer-panel" id="answerPanel">
+          <div class="model-answer" id="modelAnswerText"></div>
+          <div id="explanationText" style="font-size:0.92rem;"></div>
+
+          <div class="self-check-row" id="selfCheckRow">
+            <button type="button" class="btn btn-accent" onclick="recordResult('ok')">できた（正解）</button>
+            <button type="button" class="btn btn-warn" onclick="recordResult('retry')">要復習</button>
+          </div>
+        </div>
+
+        <div class="nav-bar">
+          <button type="button" class="btn btn-outline" id="prevBtn" onclick="moveQuestion(-1)">← 前の問題</button>
+          <button type="button" class="btn btn-primary" id="nextBtn" onclick="moveQuestion(1)">次の問題 →</button>
+        </div>
+      </div>
     </div>
 
-    <div id="quizArea"></div>
-
-    <div class="footer-actions">
-      <button class="btn btn-accent" id="gradeBtn" onclick="gradeQuiz()">10問まとめて採点・解説を表示</button>
+    <!-- 終了サマリー画面 -->
+    <div id="summaryScreen" class="card hidden">
+      <div class="summary-box">
+        <div class="badge">10問 演習完了</div>
+        <div class="summary-score" id="summaryScoreText">0 / 10 問正解</div>
+        <p id="summaryDetailText" style="color:var(--muted); margin-bottom:20px;"></p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+          <button type="button" class="btn btn-primary" onclick="startSession()">同じ形式で新しい10問に挑戦</button>
+          <button type="button" class="btn btn-outline" onclick="backToStart()">形式・範囲を変更する</button>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
-    // 1. 条文内容に関する問題（12問）
     const RULE_QUESTIONS = [
       {
-        type: "rule",
         article: "第2条・第2条a（公認ボールの規格と不正ボール）",
-        question: "公認ボールの規格および不正ボールに関する記述として、正しいものはどれか。",
+        question: "公認ボールの規格（11歳以下の特例・寸法・重量）と、改造ボールに関する抗議・ペナルティについて説明してください。",
         choices: [
           "11歳以下の競技者専用大会では、承認ラベル付きであれば直径65mm・重さ600gのボールを使用できる。",
           "公認ボールの直径は7.00cm以上8.05cm以下、重さは600g以上850g以下でなければならない。",
@@ -243,12 +356,12 @@
           "公認メーカーによる加工後であっても、競技者自身が表面の硬度を調整するための再焼入れを行うことは認められている。"
         ],
         answer: 0,
-        explanation: "第2条3)により、11歳以下の競技者専用大会では承認ラベル付きで直径65mm・重さ600gのボールが使用可能です。通常のボールは直径7.05cm〜8cm、重さ650g〜800gです。また第2条aにより、改造に関する根拠のない抗議が第3メーヌ以降になされた場合は相手に3点が加算されます。"
+        modelAnswer: "通常は直径7.05〜8cm・重さ650〜800g（11歳以下は承認ラベル付きで直径65mm・重さ600g可）。改造ボールは即座に失格となり、第3メーヌ以降の根拠のない抗議には相手に3点加算。",
+        explanation: "第2条・第2条aにより、11歳以下の競技者専用大会では承認ラベル付きで直径65mm・重さ600gのボールが使用可能です。通常のボールは直径7.05cm〜8cm、重さ650g〜800gで、再焼入れ等の改造は禁止です。第3メーヌ以降に改造の抗議が根拠なしと判明した場合は相手に3点が加算されます。"
       },
       {
-        type: "rule",
         article: "第3条・第5条（ビュットおよびテラン・レーン）",
-        question: "ビュットの規格およびテラン・レーンの規定として、正しいものはどれか。",
+        question: "ビュットの規格と、時間制限ありの試合におけるエンドラインの扱いについて説明してください。",
         choices: [
           "時間制限ありの競技を区画されたレーンで行う場合、レーンを区切るすべてのラインがエンドライン（無効となる境界線）となる。",
           "ビュットは木製または合成樹脂製で、直径28mm（許容差±2mm）、重さ10g〜20gでなければならない。",
@@ -257,12 +370,12 @@
           "通常試合（時間制限なし）において、隣り合うレーンを区切る横のひもはすべてエンドラインとみなされる。"
         ],
         answer: 0,
-        explanation: "第5条により、時間制限のある競技は必ず区画されたレーン内で行い、そのレーンを区切るすべてのラインがエンドライン（無効球・無効ビュットの境界）となります。通常試合では横の仕切りひもはエンドラインではありません。ビュットは直径30mm（±1mm）、重さ10〜18gで、磁石に付いてはなりません。"
+        modelAnswer: "ビュットは直径30mm（±1mm）・重さ10〜18gで磁石に付かないこと。時間制限ありの試合では、レーンを区切るすべてのラインがエンドラインとなる。",
+        explanation: "第5条により、時間制限のある競技は必ず区画されたレーン内で行い、そのレーンを区切るすべてのラインがエンドラインとなります。通常試合では横の仕切りひもはエンドラインではありません。第3条により、ビュットは直径30mm（±1mm）、重さ10〜18gで、磁石に付いてはなりません。"
       },
       {
-        type: "rule",
         article: "第6条（競技開始とサークルに関する規則）",
-        question: "サークルの設置・使用およびビュットの投球権に関する記述として、正しいものはどれか。",
+        question: "サークルの設置条件（障害物・他サークル・ビュットとの距離や直径）と、ビュット投球権のルールを述べてください。",
         choices: [
           "サークルは、あらゆる障害物から1mを超えて離し、使用中の他のサークルやビュットからは少なくとも1.5m離して描くか置かなければならない。",
           "地面にサークルを描く場合、直径は40cm以上60cm以下でなければならない。",
@@ -271,12 +384,12 @@
           "ビュットを投げた競技者は、必ずそのチームの最初のボールを投げなければならない。"
         ],
         answer: 0,
+        modelAnswer: "サークルは障害物から1m超、他サークル・ビュットから1.5m以上離す（描く場合は直径35〜50cm）。最初のビュット投球が無効なら相手が有効位置に置き、最初のチームが第1球を投げる。",
         explanation: "第6条により、サークルは障害物から1mを超えて離し、他のサークルやビュットから1.5m以上離す必要があります。描くサークルの直径は35cm〜50cm（既製品は内径50cm±2mm）です。残球があるうちにサークルを拾い上げた場合はサークルを戻し、相手チームのみがボールを投げられます。"
       },
       {
-        type: "rule",
         article: "第7条（投げられたビュットの有効距離）",
-        question: "投げられたビュットが有効となる条件について、正しいものはどれか。",
+        question: "ジュニア・シニアにおける投げられたビュットの有効距離と、レーン側面のラインに関する規定を説明してください。",
         choices: [
           "ジュニアおよびシニアの競技では、サークルの内縁からビュットまでの距離が6m以上10m以下でなければならない。",
           "ビュットは、あらゆる障害物およびレーンのエンドラインだけでなく、レーン側面のラインからも50cm以上離れていなければならない。",
@@ -285,12 +398,12 @@
           "無効なビュット投球の後にビュットを置く権利を得た相手チームは、最初のボールも続けて投げる権利を得る。"
         ],
         answer: 0,
+        modelAnswer: "ジュニア・シニアの有効距離はサークル内縁から6m〜10m。障害物・エンドラインからは50cm以上離すが、レーン側面のラインからの最低距離規定はない。",
         explanation: "第7条により、ジュニア・シニアの有効距離はサークル内縁から6m〜10mです。エンドラインや障害物からは50cm以上離す必要がありますが、レーン側面のラインからの最低距離規定はありません。投球制限時間は1分以内です。"
       },
       {
-        type: "rule",
         article: "第9条（メーヌ中の無効ビュット）",
-        question: "メーヌの途中でビュットが「無効ビュット」となるケースとして、誤っているものはどれか。",
+        question: "メーヌ中にビュットが無効ビュットになる場合と、ボールによって隠れただけのビュットの扱いを説明してください。",
         choices: [
           "動いたビュットが正規のテラン内にあるものの、他のボールに完全に隠れてサークルから見えなくなった場合。",
           "ビュットが正規のテランの境界線またはエンドラインを真上から見て完全に越え、無効区域に入った場合（その後テラン内に戻った場合も含む）。",
@@ -299,12 +412,12 @@
           "ビュットとサークルの間に無効区域が位置する状態になった場合。"
         ],
         answer: 0,
+        modelAnswer: "ボールで隠れているだけでは無効ビュットにならない。無効区域への進入（戻っても無効）、20m超・3m未満、隣レーンを1つ超えてその先へ出た場合、エンドライン越え、間に無効区域が入る場合などが無効ビュット。",
         explanation: "第9条2)により、ボールによってビュットが隠れている場合は無効ビュットになりません（審判は視認性を確認するために一時的にボールを取り除くことができます）。その他の選択肢はいずれも無効ビュットになる7要件に含まれます。"
       },
       {
-        type: "rule",
         article: "第10条・第16条（障害物の移動とボールの投球）",
-        question: "メーヌ中のテラン整地およびボールの投球方法に関する記述として、正しいものはどれか。",
+        question: "ビュット投球者の着地点確認や穴埋めの可否、および最終球投球時の禁止事項を説明してください。",
         choices: [
           "ビュットを投げようとする競技者は、自分のボールの1つで地面を3回まで叩いて着地点を確かめることができる。",
           "これからボールを投げる競技者またはそのパートナーは、以前のボールが作った穴を埋めることは一切禁止されている。",
@@ -313,12 +426,12 @@
           "最初の一投目が無効区域に出た場合、同じチームが有効なボールをテラン内に置くまで続けて投げなければならない。"
         ],
         answer: 0,
+        modelAnswer: "ビュット投球者は自分のボール1つで地面を最大3回まで叩いて着地点を確認でき、投球者やパートナーは前のボールが作った穴を埋められる。最終球を投げる際、もう一方の手にボールを持ってはならない。",
         explanation: "第10条により、ビュット投球者は地面を最大3回まで叩いて着地点を確認でき、また投球者やパートナーは以前のボールが作った穴を埋めることができます。第16条により、最終球を投げる際に反対の手にボールを持つことは禁止されており、他試合のボールや動物に当たった場合は投げ直しとなります。"
       },
       {
-        type: "rule",
         article: "第14条・第15条（無効ビュットの処理と止められたビュット）",
-        question: "ビュットが無効になった場合、または弾かれたビュットが止められた場合の処理として、正しいものはどれか。",
+        question: "メーヌ中にビュットが無効になった場合の残球数による処理と、弾かれたビュットが無効区域を通過して戻った場合の扱いを述べてください。",
         choices: [
           "両チームに残球がある状態でビュットが無効になった場合、そのメーヌは不成立となり、前のメーヌの得点チームまたはくじ勝ちチームが次のビュットを投げる。",
           "片方のチームのみに残球がある状態でビュットが無効になった場合、そのメーヌは不成立となり両チームとも無得点となる。",
@@ -327,12 +440,12 @@
           "弾かれたビュットが一度無効区域に入った後、最終的に正規のテラン内に戻って止まった場合、そのビュットは有効である。"
         ],
         answer: 0,
+        modelAnswer: "両チーム残球あり・なしはメーヌ不成立、片方のみ残球ありはその残球数が得点となる。一度無効区域に入ったビュットは、テラン内に戻っても無効。",
         explanation: "第14条により、両チーム残球あり（または両チーム残球なし）でビュットが無効になるとメーヌ不成立となり、一方のみ残球がある場合は残球数分がそのチームの得点となります。第15条により、観客・審判に止められた場合はその位置のままとなり、無効区域を一度通過して戻ったビュットは無効です。"
       },
       {
-        type: "rule",
         article: "第19条・第20条（無効球と止められたボール）",
-        question: "無効球および動いているボールが止められた場合の扱いとして、正しいものはどれか。",
+        question: "投げられたボールを味方競技者が偶然止めた場合と、相手チームが次のボールを投げた後の無効球の扱いを説明してください。",
         choices: [
           "投げられたボールが、そのボールが属するチームの競技者によって偶然止められるか進路を逸らされた場合、そのボールは無効球となる。",
           "無効区域に入って無効球となったボールが、その後テラン内に戻って静止し、相手チームが次のボールを投げた後であっても、審判は無効球として取り除かなければならない。",
@@ -341,12 +454,12 @@
           "動いているボールを競技者が故意に止めた場合、そのボールのみが無効球となり試合は続行される。"
         ],
         answer: 0,
+        modelAnswer: "味方競技者が偶然止めた・逸らしたボールは無効球。無効球を取り除く前に相手チームが次のボールを投げると、そのボールは有効球とみなされる。",
         explanation: "第20条により、味方競技者が偶然止めた・逸らしたボールは無効球となります。相手が偶然止めたポワンテ球は投げ直しまたは停止位置のままを選択でき、故意に止めた場合はその競技者とチームは進行中の試合で即座に失格となります。また第19条により、無効球を取り除く前に相手チームが次のボールを投げると有効球とみなされます。"
       },
       {
-        type: "rule",
         article: "第25条〜第29条（計測および等距離のボール）",
-        question: "ポイントの計測およびビュットから等距離にあるボールの扱いとして、正しいものはどれか。",
+        question: "計測中に競技者がビュットや係争ボールを動かした場合の処分と、両チーム残球ありで最接近ボールが等距離になった場合の投球順を述べてください。",
         choices: [
           "計測中に競技者がビュットまたは係争中のボールを動かしてしまった場合、その競技者のチームはそのポイントを失う。",
           "計測を行う責任は、原則として直前にボールを投げたチームの相手チームにある。",
@@ -355,12 +468,12 @@
           "メーヌ終了時、両チームに等距離のボールが残っており、かつ両チームとも残球がない場合、直前のメーヌで得点したチームに1点が与えられる。"
         ],
         answer: 0,
+        modelAnswer: "計測中に競技者がビュットや係争ボールを動かすと、そのチームはポイントを失う。両チーム残球ありで等距離の場合は、直前にボールを投げたチームがもう一度投げる。",
         explanation: "第28条により、計測中に競技者がビュットや係争中のボールを動かすとそのチームはポイントを失います。第26条により計測責任は直前に投げた競技者（またはチームメイト）にあり、審判計測時は2m以上離れます。第29条により、両チーム残球ありで等距離の場合は「直前に投げたチーム」がもう一度投げ、残球なしの場合はメーヌ不成立となります。"
       },
       {
-        type: "rule",
         article: "第24条・2023年5月FIPJP通達・第35条（規則違反の投球と罰則）",
-        question: "規則違反の投球、ポイント保持中の投球、および第35条の罰則に関する記述として、正しいものはどれか。",
+        question: "2023年5月のFIPJP通達における「ポイント保持中の投球」の扱いと、第35条のカード（黄・橙・赤）の意味を説明してください。",
         choices: [
           "2023年5月のFIPJP会長決定（通達）に基づき、すでに自チームがポイントを保持している状態でボールを投げた場合、審判による追加の制裁は科されない。",
           "2023年5月のFIPJP通達においても、ポイントを保持している状態で投げたボールは規則違反として必ず無効球にしなければならない。",
@@ -369,12 +482,12 @@
           "試合開始前に審判が競技者へルールの遵守を促す注意喚起を行った場合、それは第35条の公式な警告（イエローカード）1回分とみなされる。"
         ],
         answer: 0,
+        modelAnswer: "自チームがポイントを保持している状態で投げたボールには、審判による追加の制裁は科さない（2023年5月通達）。第35条では黄＝警告（時間超過はチーム全員）、橙＝ボール無効、赤＝その試合からの除外。",
         explanation: "2023年5月9日付の通達（FIPJP会長 Claude Azema 氏の決定）により、すでにポイントを握っているチームがボールを投げた場合、不要な投球それ自体がペナルティとなるため、審判による追加の制裁は科さない運用とされています。また第35条により、時間超過のイエローカードは違反チームの全競技者に科され、オレンジカードがボール無効、レッドカードがその試合の除外です。"
       },
       {
-        type: "rule",
         article: "第32条・第33条（欠席・遅刻に関する罰則）",
-        question: "競技者またはチームの欠席・遅刻に関する規定として、正しいものはどれか。",
+        question: "抽選発表後の遅刻による1点罰則の猶予時間（通常・時間制限試合）と、第1メーヌが「開始」したとされる時点を説明してください。",
         choices: [
           "組み合わせ抽選結果の発表から15分経過してもテランに現れないチームには1点のペナルティが相手に与えられ、時間制限試合ではこの猶予時間が5分に短縮される。",
           "試合の開始または再開から15分以内に競技エリアに現れないチームは、その時点で大会から失格となる。",
@@ -383,12 +496,12 @@
           "第1メーヌの「開始」とは、最初のボールが投げられた時点を指し、ビュットの投球時点はまだ開始とはみなされない。"
         ],
         answer: 0,
+        modelAnswer: "抽選発表後15分（時間制限試合は5分）経過で1点罰則、以降5分ごとに1点加算（30分で失格）。第1メーヌはビュットが投げられた時点（有効・無効問わず）で開始とみなす。",
         explanation: "第32条により、抽選発表後15分（時間制限試合は5分）遅れると1点ペナルティ、以降5分ごとに1点ずつ加算され、30分経過で大会失格となります。第33条により、メーヌ開始後に到着した競技者は次のメーヌから参加でき、第1メーヌはビュットが投げられた時点（有効・無効を問わず）で開始とみなされます。"
       },
       {
-        type: "rule",
         article: "第39条・第40条・第41条（服装・禁止事項およびジュリーの裁定）",
-        question: "競技中の禁止事項、服装規定、およびジュリーの構成に関する記述として、正しいものはどれか。",
+        question: "競技中の喫煙・携帯電話の禁止と服装規定、およびジュリーの人数構成と議長の権限について説明してください。",
         choices: [
           "競技中の喫煙（電子タバコを含む）および携帯電話の使用は禁止されており、審判の警告後も従わない場合は大会から除外される。",
           "安全上の理由からつま先とかかとが完全に覆われた靴の着用が求められるが、猛暑時には上半身裸でプレーすることも例外的に認められる。",
@@ -397,11 +510,11 @@
           "有効なライセンスを持つ観客が競技エリアでトラブルを起こした場合、審判がその場でライセンスを剥奪する権限を持つ。"
         ],
         answer: 0,
+        modelAnswer: "喫煙（電子タバコ含む）・携帯電話使用は禁止（警告後も従わなければ大会除外）、上半身裸禁止、つま先・かかとを覆う靴が必須。ジュリーは3〜5名で構成され、同数時は議長が決定票を持つ。",
         explanation: "第39条により、喫煙（電子タバコ含む）および携帯電話の使用は禁止されており、警告後も従わない場合は大会除外となります。また上半身裸でのプレーは禁止です。第41条により、ジュリーは3名以上5名以下で構成され、賛否同数の場合はジュリー議長が決定票（キャスティングボート）を持ちます。"
       }
     ];
 
-    // 2. 第1条〜第41条の条文タイトル一覧（条文名称クイズを自動生成）
     const ARTICLES_LIST = [
       { num: "第1条", title: "チームの編成（Composition of teams）", note: "トリプルス・ダブルス・シングルスと各人の持ち球数を規定。" },
       { num: "第2条", title: "公認ボールの規格（Characteristics of approved boules）", note: "材質・直径（7.05〜8cm）・重さ（650〜800g）・改造禁止を規定。" },
@@ -447,32 +560,6 @@
       { num: "第41条", title: "ジュリーの構成および決定（Composition and decisions of the Jury）", note: "規則外事項の付託先であるジュリー（3〜5名）の構成と議長の決定票を規定。" }
     ];
 
-    function buildTitleQuestions() {
-      return ARTICLES_LIST.map((target, idx) => {
-        const distractors = shuffle(
-          ARTICLES_LIST.filter((_, i) => i !== idx)
-        ).slice(0, 4);
-
-        const choices = [
-          target.title,
-          ...distractors.map(d => d.title)
-        ];
-
-        return {
-          type: "title",
-          article: "条文名称クイズ",
-          question: `FIPJP競技規則「${target.num}」の名称として、正しいものはどれか。`,
-          choices,
-          answer: 0,
-          explanation: `${target.num}の名称は「${target.title}」です。${target.note}`
-        };
-      });
-    }
-
-    const TITLE_QUESTIONS = buildTitleQuestions();
-    let currentMode = "all";
-    let currentQuestions = [];
-
     function shuffle(array) {
       const arr = [...array];
       for (let i = arr.length - 1; i > 0; i--) {
@@ -482,136 +569,216 @@
       return arr;
     }
 
-    function setMode(mode) {
-      currentMode = mode;
-      document.querySelectorAll(".btn-mode").forEach(btn => btn.classList.remove("active"));
-      document.getElementById(`mode-${mode}`).classList.add("active");
-      initQuestions(true);
-    }
-
-    function initQuestions(pickNew = true) {
-      if (pickNew || currentQuestions.length === 0) {
-        let selected = [];
-        if (currentMode === "rule") {
-          selected = shuffle(RULE_QUESTIONS).slice(0, 10);
-        } else if (currentMode === "title") {
-          selected = shuffle(TITLE_QUESTIONS).slice(0, 10);
-        } else {
-          // ミックスモード：内容問題5問＋条文名称問題5問をランダム抽出
-          const rPart = shuffle(RULE_QUESTIONS).slice(0, 5);
-          const tPart = shuffle(TITLE_QUESTIONS).slice(0, 5);
-          selected = shuffle([...rPart, ...tPart]);
-        }
-
-        currentQuestions = selected.map(q => {
-          const indexedChoices = q.choices.map((text, idx) => ({
-            text,
-            isCorrect: idx === q.answer
-          }));
-          const shuffledChoices = shuffle(indexedChoices);
-          return {
-            article: q.article,
-            question: q.question,
-            choices: shuffledChoices,
-            explanation: q.explanation
-          };
-        });
-      }
-      renderQuiz();
-    }
-
-    function renderQuiz() {
-      const quizArea = document.getElementById("quizArea");
-      quizArea.innerHTML = "";
-      document.getElementById("resultBox").classList.remove("show");
-      document.getElementById("statusBadge").textContent = "全10問 ・ 未採点";
-      document.getElementById("gradeBtn").disabled = false;
-
-      currentQuestions.forEach((q, qIdx) => {
-        const card = document.createElement("div");
-        card.className = "q-card";
-        card.id = `q-card-${qIdx}`;
-
-        const choicesHtml = q.choices.map((c, cIdx) => `
-          <label class="choice-label" id="label-${qIdx}-${cIdx}">
-            <input type="radio" name="q_${qIdx}" value="${cIdx}" />
-            <span>${cIdx + 1}. ${c.text}</span>
-          </label>
-        `).join("");
-
-        card.innerHTML = `
-          <div class="q-header">
-            <span class="q-num">第 ${qIdx + 1} 問</span>
-            <span class="q-art">${q.article}</span>
-          </div>
-          <p class="q-text">${q.question}</p>
-          <div class="choices">${choicesHtml}</div>
-          <div class="explanation" id="exp-${qIdx}">
-            <strong>【解説】</strong>${q.explanation}
-          </div>
-        `;
-        quizArea.appendChild(card);
+    function buildTitleQuestions() {
+      return ARTICLES_LIST.map((target, idx) => {
+        const distractors = shuffle(ARTICLES_LIST.filter((_, i) => i !== idx)).slice(0, 4);
+        return {
+          article: "条文名称クイズ",
+          question: `FIPJP競技規則「${target.num}」の名称として正しいものはどれですか？（口頭試問では条文名を答えてください）`,
+          choices: [target.title, ...distractors.map(d => d.title)],
+          answer: 0,
+          modelAnswer: `正解：${target.title}`,
+          explanation: `${target.num}は「${target.title}」です。${target.note}`
+        };
       });
     }
 
-    function gradeQuiz() {
-      let score = 0;
-      let unanswered = 0;
+    const TITLE_QUESTIONS = buildTitleQuestions();
 
-      currentQuestions.forEach((q, qIdx) => {
-        const selected = document.querySelector(`input[name="q_${qIdx}"]:checked`);
-        if (!selected) unanswered++;
+    let selectedFormat = "oral";
+    let selectedScope = "all";
+    let sessionQuestions = [];
+    let currentIndex = 0;
+    let sessionStates = [];
+
+    function selectFormat(fmt) {
+      selectedFormat = fmt;
+      document.getElementById("format-oral").classList.toggle("selected", fmt === "oral");
+      document.getElementById("format-choice").classList.toggle("selected", fmt === "choice");
+    }
+
+    function selectScope(sc) {
+      selectedScope = sc;
+      ["all", "rule", "title"].forEach(id => {
+        document.getElementById(`scope-${id}`).classList.toggle("selected", id === sc);
       });
+    }
 
-      if (unanswered > 0) {
-        if (!confirm(`未回答の問題が ${unanswered} 問あります。このまま採点しますか？`)) {
-          return;
-        }
+    function backToStart() {
+      document.getElementById("startScreen").classList.remove("hidden");
+      document.getElementById("playScreen").classList.add("hidden");
+      document.getElementById("summaryScreen").classList.add("hidden");
+    }
+
+    function startSession() {
+      let pool = [];
+      if (selectedScope === "rule") {
+        pool = shuffle(RULE_QUESTIONS).slice(0, 10);
+      } else if (selectedScope === "title") {
+        pool = shuffle(TITLE_QUESTIONS).slice(0, 10);
+      } else {
+        pool = shuffle([
+          ...shuffle(RULE_QUESTIONS).slice(0, 5),
+          ...shuffle(TITLE_QUESTIONS).slice(0, 5)
+        ]);
       }
 
-      currentQuestions.forEach((q, qIdx) => {
-        const selected = document.querySelector(`input[name="q_${qIdx}"]:checked`);
-        const selectedIdx = selected ? parseInt(selected.value, 10) : -1;
+      sessionQuestions = pool.map(q => {
+        const shuffledChoices = shuffle(
+          q.choices.map((text, idx) => ({ text, isCorrect: idx === q.answer }))
+        );
+        return { ...q, choices: shuffledChoices };
+      });
 
+      sessionStates = sessionQuestions.map(() => ({
+        answered: false,
+        selectedChoiceIdx: null,
+        oralRevealed: false,
+        selfResult: null // 'ok' | 'retry'
+      }));
+
+      currentIndex = 0;
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("summaryScreen").classList.add("hidden");
+      document.getElementById("playScreen").classList.remove("hidden");
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const q = sessionQuestions[currentIndex];
+      const st = sessionStates[currentIndex];
+      const total = sessionQuestions.length;
+
+      document.getElementById("modeBadge").textContent =
+        selectedFormat === "oral" ? "口頭試問形式" : "ランダム5択問題";
+      document.getElementById("progressBadge").textContent = `${currentIndex + 1} / ${total} 問目`;
+      document.getElementById("qNumberText").textContent = `第 ${currentIndex + 1} 問`;
+      document.getElementById("qArticleText").textContent = q.article;
+      document.getElementById("qText").textContent = q.question;
+
+      const oralArea = document.getElementById("oralArea");
+      const choiceArea = document.getElementById("choiceArea");
+      const answerPanel = document.getElementById("answerPanel");
+      const selfCheckRow = document.getElementById("selfCheckRow");
+
+      answerPanel.classList.remove("show");
+
+      if (selectedFormat === "oral") {
+        oralArea.classList.remove("hidden");
+        choiceArea.classList.add("hidden");
+        selfCheckRow.classList.remove("hidden");
+        document.getElementById("revealOralBtn").disabled = st.oralRevealed;
+
+        if (st.oralRevealed) {
+          document.getElementById("modelAnswerText").textContent = q.modelAnswer;
+          document.getElementById("explanationText").textContent = q.explanation;
+          answerPanel.classList.add("show");
+        }
+      } else {
+        oralArea.classList.add("hidden");
+        choiceArea.classList.remove("hidden");
+        selfCheckRow.classList.add("hidden");
+
+        const list = document.getElementById("choicesList");
+        list.innerHTML = "";
         q.choices.forEach((c, cIdx) => {
-          const label = document.getElementById(`label-${qIdx}-${cIdx}`);
-          const input = label.querySelector("input");
-          input.disabled = true;
+          const lbl = document.createElement("label");
+          lbl.className = "choice-label";
+          lbl.id = `choice-lbl-${cIdx}`;
 
-          if (c.isCorrect) {
-            label.classList.add("correct");
-          } else if (cIdx === selectedIdx && !c.isCorrect) {
-            label.classList.add("wrong");
+          if (st.answered) {
+            if (c.isCorrect) lbl.classList.add("correct");
+            else if (cIdx === st.selectedChoiceIdx && !c.isCorrect) lbl.classList.add("wrong");
           }
+
+          const checkedAttr = st.selectedChoiceIdx === cIdx ? "checked" : "";
+          const disabledAttr = st.answered ? "disabled" : "";
+          lbl.innerHTML = `
+            <input type="radio" name="oneChoice" value="${cIdx}" ${checkedAttr} ${disabledAttr} />
+            <span>${cIdx + 1}. ${c.text}</span>
+          `;
+          list.appendChild(lbl);
         });
 
-        if (selectedIdx !== -1 && q.choices[selectedIdx].isCorrect) {
-          score++;
+        document.getElementById("checkChoiceBtn").disabled = st.answered;
+
+        if (st.answered) {
+          const picked = q.choices[st.selectedChoiceIdx];
+          document.getElementById("modelAnswerText").textContent =
+            picked && picked.isCorrect ? "正解です！" : `不正解（正解：${q.modelAnswer}）`;
+          document.getElementById("explanationText").textContent = q.explanation;
+          answerPanel.classList.add("show");
         }
+      }
 
-        document.getElementById(`exp-${qIdx}`).classList.add("show");
-      });
-
-      document.getElementById("scoreText").textContent = `${score} / 10 問正解`;
-      document.getElementById("statusBadge").textContent = `採点完了：${score} / 10 問正解`;
-
-      let comment = "";
-      if (score === 10) comment = "全問正解です！条文番号・名称からルール細部まで完璧です。";
-      else if (score >= 8) comment = "高得点です！間違えた条文番号と内容のつながりを確認しておきましょう。";
-      else comment = "解説を確認して、条文タイトルと具体的な数字・条件を復習しましょう。";
-
-      document.getElementById("scoreComment").textContent = comment;
-      document.getElementById("resultBox").classList.add("show");
-      document.getElementById("gradeBtn").disabled = true;
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      document.getElementById("nextBtn").textContent =
+        currentIndex === total - 1 ? "結果を見る" : "次の問題 →";
     }
 
-    function resetQuiz(pickNew) {
-      initQuestions(pickNew);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    function revealOralAnswer() {
+      const q = sessionQuestions[currentIndex];
+      const st = sessionStates[currentIndex];
+      st.oralRevealed = true;
+      document.getElementById("revealOralBtn").disabled = true;
+      document.getElementById("modelAnswerText").textContent = q.modelAnswer;
+      document.getElementById("explanationText").textContent = q.explanation;
+      document.getElementById("answerPanel").classList.add("show");
     }
 
-    initQuestions(true);
+    function recordResult(res) {
+      const st = sessionStates[currentIndex];
+      st.selfResult = res;
+      st.answered = true;
+      if (currentIndex < sessionQuestions.length - 1) {
+        currentIndex++;
+        renderCurrentQuestion();
+      } else {
+        showSummary();
+      }
+    }
+
+    function checkChoiceAnswer() {
+      const picked = document.querySelector('input[name="oneChoice"]:checked');
+      if (!picked) {
+        alert("選択肢を1つ選んでください。");
+        return;
+      }
+      const idx = parseInt(picked.value, 10);
+      const q = sessionQuestions[currentIndex];
+      const st = sessionStates[currentIndex];
+
+      st.selectedChoiceIdx = idx;
+      st.answered = true;
+      st.selfResult = q.choices[idx].isCorrect ? "ok" : "retry";
+      renderCurrentQuestion();
+    }
+
+    function moveQuestion(delta) {
+      if (delta === 1 && currentIndex === sessionQuestions.length - 1) {
+        showSummary();
+        return;
+      }
+      const nextIdx = currentIndex + delta;
+      if (nextIdx >= 0 && nextIdx < sessionQuestions.length) {
+        currentIndex = nextIdx;
+        renderCurrentQuestion();
+      }
+    }
+
+    function showSummary() {
+      const total = sessionQuestions.length;
+      const okCount = sessionStates.filter(s => s.selfResult === "ok").length;
+      const retryCount = sessionStates.filter(s => s.selfResult === "retry").length;
+      const unansweredCount = total - okCount - retryCount;
+
+      document.getElementById("summaryScoreText").textContent = `${okCount} / ${total} 問「できた」`;
+      document.getElementById("summaryDetailText").textContent =
+        `要復習：${retryCount} 問 ／ 未判定：${unansweredCount} 問`;
+
+      document.getElementById("playScreen").classList.add("hidden");
+      document.getElementById("summaryScreen").classList.remove("hidden");
+    }
   </script>
 </body>
 </html>

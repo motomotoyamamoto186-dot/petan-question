@@ -11,6 +11,8 @@
       --primary: #1b4965;
       --primary-light: #e8f1f5;
       --accent: #2b9348;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
       --danger: #c1121f;
       --text: #1f2933;
       --muted: #616e7c;
@@ -41,49 +43,118 @@
     }
     .container {
       max-width: 820px;
-      margin: 20px auto 40px;
+      margin: 20px auto 48px;
       padding: 0 16px;
     }
-    .mode-bar {
+    .hidden { display: none !important; }
+
+    /* スタートページ・カード共通 */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .section-title {
+      font-size: 1rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .user-register-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 14px;
     }
-    .btn-mode {
-      background: #fff;
-      color: var(--primary);
-      border: 2px solid var(--primary);
-      padding: 10px 16px;
-      font-size: 0.92rem;
-      font-weight: bold;
-      border-radius: 9px;
-      cursor: pointer;
+    .input-text {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
     }
-    .btn-mode.active {
+    .input-text:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .user-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .user-chip.active {
       background: var(--primary);
       color: #fff;
+      border-color: var(--primary);
     }
-    .toolbar {
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .mode-card {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+    }
+    .mode-card:hover {
+      border-color: #829ab1;
+      background: #f8fafc;
+    }
+    .mode-card.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .mode-card strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .mode-card span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .stat-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      justify-content: space-between;
       align-items: center;
-      background: var(--card);
-      padding: 12px 16px;
+      justify-content: space-between;
+      background: #f8fafc;
+      padding: 12px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
       margin-bottom: 18px;
+      font-size: 0.9rem;
     }
-    .badge {
-      background: var(--primary-light);
-      color: var(--primary);
-      font-weight: bold;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-    }
+
+    /* ボタン類 */
     .btn {
       border: none;
       border-radius: 8px;
@@ -102,6 +173,34 @@
       color: var(--primary);
       border: 1.5px solid var(--primary);
     }
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* 演習画面ツールバー */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: bold;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+
+    /* 問題カード */
     .q-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -109,13 +208,23 @@
       padding: 18px 20px;
       margin-bottom: 16px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      transition: border-color 0.15s;
+    }
+    .q-card.flagged {
+      border: 2px solid var(--warn);
     }
     .q-header {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .q-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
     .q-num {
       font-weight: bold;
@@ -128,6 +237,29 @@
       background: #f0f4f8;
       padding: 2px 8px;
       border-radius: 4px;
+    }
+    .flag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .flag-btn:hover {
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+    .flag-btn.active {
+      background: var(--warn-bg);
+      border-color: var(--warn);
+      color: #92400e;
     }
     .q-text {
       font-weight: bold;
@@ -176,6 +308,11 @@
       font-size: 0.9rem;
     }
     .explanation.show { display: block; }
+    .answer-summary-line {
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
     .result-box {
       display: none;
       background: var(--card);
@@ -194,6 +331,7 @@
     }
     .footer-actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 12px;
       justify-content: center;
       margin-top: 24px;
@@ -203,41 +341,89 @@
 <body>
   <header>
     <h1>ペタンク競技規則 5択演習（第1条〜第41条）</h1>
-    <p>FIPJP公式規則（2020年12月版）＋ 2023年5月通達 準拠（10問一括採点）</p>
+    <p>FIPJP公式規則（2020年12月版）＋ 2023年5月通達 準拠</p>
   </header>
 
   <div class="container">
-    <div class="mode-bar">
-      <button type="button" class="btn-mode active" id="mode-oral5" onclick="setMode('oral5')">口頭試問（5択）</button>
-      <button type="button" class="btn-mode" id="mode-normal" onclick="setMode('normal')">通常問題</button>
-    </div>
+    <!-- スタートページ -->
+    <div id="startPage">
+      <div class="panel">
+        <p class="section-title">1. ユーザー登録・選択</p>
+        <div class="user-register-row">
+          <input type="text" id="newUserName" class="input-text" placeholder="ユーザー名を入力（例：寺地）" maxlength="20" />
+          <button type="button" class="btn btn-primary" onclick="registerUser()">ユーザー登録</button>
+        </div>
+        <div style="font-size:0.84rem; color:var(--muted); margin-bottom:6px;">登録済みユーザー（クリックで切替）：</div>
+        <div class="user-list" id="userList"></div>
+      </div>
 
-    <div class="toolbar">
-      <span class="badge" id="statusBadge">全10問 ・ 未採点</span>
-      <div style="display:flex; gap:8px;">
-        <button type="button" class="btn btn-outline" onclick="resetQuiz(false)">同じ10問をやり直す</button>
-        <button type="button" class="btn btn-primary" onclick="resetQuiz(true)">別の10問を出題</button>
+      <div class="panel">
+        <p class="section-title">2. 出題コースを選択</p>
+        <div class="mode-grid">
+          <div class="mode-card active" id="start-mode-oral5" onclick="selectStartMode('oral5')">
+            <strong>口頭試問（5択）</strong>
+            <span>実際の試合・審判現場で問われるケース問題からランダムに10問出題します。</span>
+          </div>
+          <div class="mode-card" id="start-mode-normal" onclick="selectStartMode('normal')">
+            <strong>通常問題</strong>
+            <span>第1条〜第41条の基本規定・数値・条件問題からランダムに10問出題します。</span>
+          </div>
+          <div class="mode-card" id="start-mode-flagged" onclick="selectStartMode('flagged')">
+            <strong>印を付けた問題だけ復習</strong>
+            <span>「わからない」の印を付けた問題（最大10問）を集中して復習します。</span>
+          </div>
+        </div>
+
+        <div class="stat-bar">
+          <div>
+            選択中ユーザー：<strong id="currentUserLabel">未選択</strong>
+          </div>
+          <div>
+            印を付けた問題数：<strong id="flaggedCountLabel">0 問</strong>
+            <button type="button" class="btn btn-outline btn-sm" style="margin-left:8px;" onclick="clearCurrentUserFlags()">印をすべて解除</button>
+          </div>
+        </div>
+
+        <div style="text-align:center;">
+          <button type="button" class="btn btn-accent" style="min-width:240px; font-size:1rem;" onclick="startQuizFromHome()">この設定で演習スタート</button>
+        </div>
       </div>
     </div>
 
-    <div id="resultBox" class="result-box">
-      <div>採点結果</div>
-      <div class="score-big" id="scoreText">0 / 10 問正解</div>
-      <div id="scoreComment" style="font-size:0.9rem; color:var(--muted);"></div>
-    </div>
+    <!-- クイズ演習ページ -->
+    <div id="quizPage" class="hidden">
+      <div class="toolbar">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <span class="badge" id="userBadge">ユーザー：-</span>
+          <span class="badge" id="statusBadge">全10問 ・ 未採点</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetQuiz(false)">同じ問題をやり直す</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="resetQuiz(true)">別の問題を出題</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="goHome()">スタートへ戻る</button>
+        </div>
+      </div>
 
-    <div id="quizArea"></div>
+      <div id="resultBox" class="result-box">
+        <div>採点結果</div>
+        <div class="score-big" id="scoreText">0 / 10 問正解</div>
+        <div id="scoreComment" style="font-size:0.9rem; color:var(--muted);"></div>
+      </div>
 
-    <div class="footer-actions">
-      <button type="button" class="btn btn-accent" id="gradeBtn" onclick="gradeQuiz()">10問まとめて採点・解説を表示</button>
+      <div id="quizArea"></div>
+
+      <div class="footer-actions">
+        <button type="button" class="btn btn-accent" id="gradeBtn" onclick="gradeQuiz()">まとめて採点・回答と解説を表示</button>
+        <button type="button" class="btn btn-outline" onclick="goHome()">スタートページへ戻る</button>
+      </div>
     </div>
   </div>
 
   <script>
     // 1. 口頭試問（5択）：実際の試合・審判現場で問われやすいケース問題（第1条〜第41条）
-    // ※各問：正解1つ + 紛らわしい言い回し2つ + 正解と絶対違う選択肢2つ = 計5択
     const ORAL5_QUESTIONS = [
       {
+        id: "oral_1",
         article: "第1条",
         question: "ダブルスの試合中に「各競技者が2球ずつ使えばテンポが早くなるのでは」と提案された。審判としての正しい判断はどれか。",
         choices: [
@@ -251,6 +437,7 @@
         explanation: "第1条により、トリプルスは各競技者2球、ダブルスとシングルスは各競技者3球であり、他の方式は認められません。"
       },
       {
+        id: "oral_2",
         article: "第2条・第2条a",
         question: "第4メーヌの合間に「相手ボールの内部に鉛か何かが入っていて改造されている疑いがある」と抗議があったが、審判が確認したところ改造はなかった。扱いはどうなるか。",
         choices: [
@@ -264,6 +451,7 @@
         explanation: "第2条aにより、改造に関する抗議は第3メーヌ以降に根拠なしと判明した場合、相手チームに3点が加算されます。"
       },
       {
+        id: "oral_3",
         article: "第3条",
         question: "試合前にビュットの点検を行ったところ、塗装されたビュットに磁石がくっついた。審判の対応として正しいものはどれか。",
         choices: [
@@ -277,6 +465,7 @@
         explanation: "第3条により、塗装の有無や木製・合成樹脂製にかかわらず、磁石で拾い上げられる（付く）ビュットは認められません。"
       },
       {
+        id: "oral_4",
         article: "第4条",
         question: "大会受付でライセンスを忘れた競技者が「連盟に所属していることは間違いない」と口頭で説明した。審判・運営の対応はどれか。",
         choices: [
@@ -290,6 +479,7 @@
         explanation: "第4条により、競技登録にはライセンス、または連盟規則に基づく本人確認と連盟所属を証明する書類の提示が必要です。"
       },
       {
+        id: "oral_5",
         article: "第5条",
         question: "時間制限ありの試合で、レーンを区切るラインをボールが完全に越えた。通常試合と同じ感覚で「横のラインだから有効」と判断してよいか。",
         choices: [
@@ -303,6 +493,7 @@
         explanation: "第5条により、時間制限のある競技は必ず区画されたレーンで行い、レーンを区切るすべてのラインがエンドラインになります。"
       },
       {
+        id: "oral_6",
         article: "第6条",
         question: "メーヌ途中でまだ残球があるにもかかわらず、競技者がサークルを拾い上げてしまった。正しい裁定はどれか。",
         choices: [
@@ -316,6 +507,7 @@
         explanation: "第6条により、残球があるうちに競技者がサークルを拾い上げた場合、サークルを戻し、相手チームのみがボールを投げられます。"
       },
       {
+        id: "oral_7",
         article: "第7条",
         question: "前のメーヌの終了地点を基準にサークルを置くと、どの方向にも最大距離（10m）までビュットを投げられない地形だった。どう対応すべきか。",
         choices: [
@@ -329,6 +521,7 @@
         explanation: "第7条により、他のどの方向にも最大距離までビュットを投げられない場合に限り、前のメーヌのプレー線に沿って後退してサークルを置けます。"
       },
       {
+        id: "oral_8",
         article: "第8条",
         question: "ビュットが投げられた直後、最初のチームが第1球を投げたが、まだ相手チームはボールを投げていない。この時点で相手チームはビュット位置の有効性を争えるか。",
         choices: [
@@ -342,6 +535,7 @@
         explanation: "第8条により、第1球が投げられた後でも相手チームがボールを投げる前であれば有効性を争えますが、相手チームもボールを投げた後は確定し異議は認められません。"
       },
       {
+        id: "oral_9",
         article: "第9条",
         question: "テラン内のビュットが他のボールの陰に入ってサークルから見えなくなった。審判はどう判断すべきか。",
         choices: [
@@ -355,6 +549,7 @@
         explanation: "第9条2)により、ボールにマスクされているビュットは無効ビュットではなく、審判は一時的にボールを取り除いて視認性を確認できます。"
       },
       {
+        id: "oral_10",
         article: "第10条",
         question: "これからボールを投げる競技者が、直前のボールが作ったくぼみ（穴）を足や手で埋めようとした。審判の判断はどれか。",
         choices: [
@@ -368,6 +563,7 @@
         explanation: "第10条により、これからボールを投げる競技者またはパートナーは、以前のボールが作った穴を埋めることができます。"
       },
       {
+        id: "oral_11",
         article: "第11条",
         question: "メーヌ途中でボールが割れてしまった。残りのボールを投げる際、どのように交換すべきか。",
         choices: [
@@ -381,6 +577,7 @@
         explanation: "第11条により、破損時は最大片を考慮し、残球があれば同径・類似径のボールと直ちに交換でき、次のメーヌから新しい一式を使用できます。"
       },
       {
+        id: "oral_12",
         article: "第12条",
         question: "メーヌ中に木の葉が風に吹かれてビュットの上に乗り、見えなくなった。どう処理すべきか。",
         choices: [
@@ -394,6 +591,7 @@
         explanation: "第12条により、メーヌ中に木の葉や紙くずが偶然ビュットを隠した場合は、それらを取り除きます。"
       },
       {
+        id: "oral_13",
         article: "第13条",
         question: "ビュットが隣のテランへ移動した（第9条の無効条件には該当しない）。そのメーヌはどう進めるべきか。",
         choices: [
@@ -407,6 +605,7 @@
         explanation: "第13条により、第9条の無効条件に該当しなければ有効で、他試合の完了を待ってから自メーヌを終え、次メーヌは自テランに戻ります。"
       },
       {
+        id: "oral_14",
         article: "第14条",
         question: "メーヌ中にビュットが無効になったとき、Aチームに2球、Bチームに0球の残球があった。正しい処理はどれか。",
         choices: [
@@ -420,6 +619,7 @@
         explanation: "第14条により、ビュット無効時に一方のチームのみ残球がある場合は、その残球数分が得点となります。"
       },
       {
+        id: "oral_15",
         article: "第15条",
         question: "弾かれたビュットが、一度無効区域に入った後、跳ね返って正規のテラン内に戻って止まった。扱いはどうなるか。",
         choices: [
@@ -433,6 +633,7 @@
         explanation: "第15条により、弾かれたビュットが無効区域に入った後テラン内に戻った場合も無効ビュットとなり、第14条が適用されます。"
       },
       {
+        id: "oral_16",
         article: "第16条",
         question: "競技者が自分の最後のボールを投げようとするとき、もう一方の手に予備のボールを持っていた。審判の判断はどれか。",
         choices: [
@@ -446,6 +647,7 @@
         explanation: "第16条により、最後のボールを投げる際、もう一方の手にボールを持つことは禁止されています。"
       },
       {
+        id: "oral_17",
         article: "第17条",
         question: "相手チームがボールを投げようとしているとき、自チームの競技者がテランのどの位置にいるのが適切か。",
         choices: [
@@ -459,6 +661,7 @@
         explanation: "第17条により、相手競技者はビュットの先または投球者の後方で、プレー方向に対して横側に、互いに2m以上離れて位置する必要があります。"
       },
       {
+        id: "oral_18",
         article: "第18条",
         question: "試合の合間に、競技者が自分のレーンから離れた場所で試投（練習投球）を行った。どう扱われるか。",
         choices: [
@@ -472,6 +675,7 @@
         explanation: "第18条により、試合中はプレー中のレーンから離れた場所であっても試投は一切禁止されています。"
       },
       {
+        id: "oral_19",
         article: "第19条",
         question: "ボールが無効区域に入って無効球となったが、取り除かれないまま相手チームが次のボールを投げてしまった。どうなるか。",
         choices: [
@@ -485,6 +689,7 @@
         explanation: "第19条により、無効球は直ちに取り除くべきものですが、相手チームが次のボールを投げた時点で有効球とみなされます。"
       },
       {
+        id: "oral_20",
         article: "第20条",
         question: "動いているボールを競技者が「故意に」止めた場合、審判はどのような裁定を下すべきか。",
         choices: [
@@ -498,6 +703,7 @@
         explanation: "第20条により、動いているボールを故意に止めた競技者は、そのチームとともに進行中の試合で即座に失格となります。"
       },
       {
+        id: "oral_21",
         article: "第21条",
         question: "直前のボールが止まった後、ポイントの計測が行われた。次の競技者の1分の投球制限時間はいつからカウントし始めるか。",
         choices: [
@@ -511,6 +717,7 @@
         explanation: "第21条により、計測が必要な場合は計測が完了した時点から1分間の投球制限時間が始まります。"
       },
       {
+        id: "oral_22",
         article: "第22条",
         question: "静止していたボールが突風で動いたが、事前にマークを付けていなかった。審判はどう判断すべきか。",
         choices: [
@@ -524,6 +731,7 @@
         explanation: "第22条により、マークされていないボールについての主張は認められず、テラン上の現在の位置で判断されます。"
       },
       {
+        id: "oral_23",
         article: "第23条",
         question: "競技者が誤って他人のボールを投げてしまった（今回が1回目）。正しい処置はどれか。",
         choices: [
@@ -537,6 +745,7 @@
         explanation: "第23条により、他人のボールを誤って投げた場合は警告となり、ボールは有効ですが直ちに交換します（2回目以降は失格）。"
       },
       {
+        id: "oral_24",
         article: "第24条・2023年5月通達",
         question: "自チームがすでにポイントを握っている状態で、競技者がボールを投げた。2023年5月のFIPJP通達に基づく審判の対応はどれか。",
         choices: [
@@ -550,6 +759,7 @@
         explanation: "2023年5月9日付の通達（FIPJP会長決定）により、すでにポイントを保持しているチームがボールを投げた場合、不要な投球自体がペナルティとなるため追加の制裁は科しません。"
       },
       {
+        id: "oral_25",
         article: "第25条",
         question: "ポイント計測の邪魔になるボールや障害物を一時的に取り除きたいとき、事前に何をしなければならないか。",
         choices: [
@@ -563,6 +773,7 @@
         explanation: "第25条により、計測のためにボールや障害物を一時除去する際は事前に位置をマークし、計測後に元へ戻します。"
       },
       {
+        id: "oral_26",
         article: "第26条",
         question: "審判がポイントの計測を行っている間、両チームの競技者はどこに離れていなければならないか。",
         choices: [
@@ -576,6 +787,7 @@
         explanation: "第26条により、審判が計測を行っている間、競技者は審判から少なくとも2m離れなければなりません。"
       },
       {
+        id: "oral_27",
         article: "第27条",
         question: "メーヌ終了時、両チームの得点合意前に競技者がボールを拾い上げてしまった。どう扱われるか。",
         choices: [
@@ -589,6 +801,7 @@
         explanation: "第27条により、メーヌ完了時に得点合意前に拾い上げられたボールは無効球となり、主張は認められません。"
       },
       {
+        id: "oral_28",
         article: "第28条",
         question: "計測中に、競技者が誤ってビュットや係争中のボールを動かしてしまった。裁定はどうなるか。",
         choices: [
@@ -602,6 +815,7 @@
         explanation: "第28条により、計測中に競技者がビュットまたは係争中のボールを動かした場合、そのチームはポイントを失います。"
       },
       {
+        id: "oral_29",
         article: "第29条",
         question: "両チームの最接近ボールがビュットから等距離にあり、かつ両チームともまだ残球を持っている。次に投げるのはどのチームか。",
         choices: [
@@ -615,6 +829,7 @@
         explanation: "第29条3)により、両チームに残球があり等距離の場合は、直前にボールを投げたチームがもう一度投げ、その後交互に続けます。"
       },
       {
+        id: "oral_30",
         article: "第30条",
         question: "ポイント計測の直前に、係争中のボールに濡れた泥が付着しているのが見つかった。どうすべきか。",
         choices: [
@@ -628,6 +843,7 @@
         explanation: "第30条により、ポイント計測前にボールやビュットに付着した異物は取り除かなければなりません。"
       },
       {
+        id: "oral_31",
         article: "第31条",
         question: "試合が完全に終了したあとで、競技者が「さっきのメーヌの判定に納得がいかない」と審判に抗議してきた。どう対応するか。",
         choices: [
@@ -641,6 +857,7 @@
         explanation: "第31条により、異議申し立ては審判に対して行う必要があり、試合終了後は受理されません。"
       },
       {
+        id: "oral_32",
         article: "第32条",
         question: "抽選結果の発表から15分が経過してもテランに現れないチームがあった（通常試合）。最初の罰則はどうなるか。",
         choices: [
@@ -654,6 +871,7 @@
         explanation: "第32条により、抽選発表後15分（時間制限試合は5分）経過で1点ペナルティとなり、以降5分ごとに1点加算、30分で失格となります。"
       },
       {
+        id: "oral_33",
         article: "第33条",
         question: "第1メーヌでビュットが投げられた直後（その投球は無効だった）に、遅刻していた競技者が到着した。第1メーヌには参加できるか。",
         choices: [
@@ -667,6 +885,7 @@
         explanation: "第33条により、第1メーヌはビュットが投げられた時点（有効・無効を問わず）で開始とみなされ、開始後到着者は次のメーヌから参加します。"
       },
       {
+        id: "oral_34",
         article: "第34条",
         question: "大会開始の公式合図が出された後に、トリプルスチームの1人を別の選手に交代したいという申し出があった。認められるか。",
         choices: [
@@ -680,6 +899,7 @@
         explanation: "第34条により、ダブルス（1名）やトリプルス（1〜2名）の交代は大会開始の公式合図前まで認められます。"
       },
       {
+        id: "oral_35",
         article: "第35条",
         question: "投球制限時間（1分）を超過した違反があった場合、イエローカードは誰に提示されるか。",
         choices: [
@@ -693,6 +913,7 @@
         explanation: "第35条1)により、時間超過によるイエローカードは違反チームの全競技者に科されます（すでに黄カード所持者がいる場合はボール無効）。"
       },
       {
+        id: "oral_36",
         article: "第36条",
         question: "試合中に急に激しい雨が降り出した。進行中のメーヌはどう扱うのが原則か。",
         choices: [
@@ -706,6 +927,7 @@
         explanation: "第36条により、悪天候時も審判が停止等を決定しない限り、開始されたメーヌは完了させる必要があります。"
       },
       {
+        id: "oral_37",
         article: "第37条",
         question: "次のラウンド開始がアナウンスされた時点で、前のラウンドの試合がまだ終わっておらず大会進行に支障が出ている。審判はどう動けるか。",
         choices: [
@@ -719,6 +941,7 @@
         explanation: "第37条により、次段階開始後に前段階の未完了試合があり円滑な進行が難しい場合、審判はジュリーや組織委員会に停止等を求められます。"
       },
       {
+        id: "oral_38",
         article: "第38条",
         question: "試合中にチーム同士が激しく口論し、審判や観客に対しても敬意を欠くスポーツマンシップ違反行為が続いた。どうなるか。",
         choices: [
@@ -732,6 +955,7 @@
         explanation: "第38条により、試合中の口論や審判・観客・主催者への敬意・スポーツマンシップを欠く行為は大会除外の対象となります。"
       },
       {
+        id: "oral_39",
         article: "第39条",
         question: "競技中に電子タバコを吸ったり、携帯電話を操作したりしている競技者がおり、審判の警告後もやめなかった。処分はどれか。",
         choices: [
@@ -745,6 +969,7 @@
         explanation: "第39条により、喫煙（電子タバコ含む）および携帯電話の使用は禁止されており、警告後も従わない場合は大会除外となります。"
       },
       {
+        id: "oral_40",
         article: "第40条",
         question: "競技者が審判の裁定に従うことを拒否した。審判にはどのような権限があるか。",
         choices: [
@@ -758,6 +983,7 @@
         explanation: "第40条により、審判は違反の重大さに応じて、裁定に従わない競技者やチームの試合除外・大会失格を行う権限を持ちます。"
       },
       {
+        id: "oral_41",
         article: "第41条",
         question: "競技規則に明文の規定がないケースが生じ、審判から付託されたジュリーが採決を行ったところ、賛否が同数になった。どう決まるか。",
         choices: [
@@ -773,9 +999,9 @@
     ];
 
     // 2. 通常問題：第1条〜第41条の基本規定・数値・条件問題
-    // ※各問：正解1つ + 紛らわしい言い回し2つ + 正解と絶対違う選択肢2つ = 計5択
     const NORMAL_QUESTIONS = [
       {
+        id: "norm_1",
         article: "第1条",
         question: "トリプルスにおける1人あたりの使用ボール数として、正しいものはどれか。",
         choices: [
@@ -789,6 +1015,7 @@
         explanation: "第1条により、トリプルス（3対3）は各競技者2球、ダブルス（2対2）とシングルス（1対1）は各競技者3球を使用します。"
       },
       {
+        id: "norm_2",
         article: "第2条",
         question: "通常の公認ボールの直径と重さの範囲として、正しいものはどれか。",
         choices: [
@@ -802,6 +1029,7 @@
         explanation: "第2条により、公認ボールの直径は7.05cm〜8cm、重さは650g〜800gです（11歳以下専用大会の特例を除く）。"
       },
       {
+        id: "norm_2a",
         article: "第2条a",
         question: "ボールの内部に鉛や砂などを詰めたり再焼入れしたりする改造を行った場合の処分として、正しいものはどれか。",
         choices: [
@@ -815,6 +1043,7 @@
         explanation: "第2条aにより、第2条4)の改造違反があった場合、当該競技者はパートナーとともに大会から即座に失格となります。"
       },
       {
+        id: "norm_3",
         article: "第3条",
         question: "公認ビュットの直径と重さの規定として、正しいものはどれか。",
         choices: [
@@ -828,6 +1057,7 @@
         explanation: "第3条により、ビュットの直径は30mm（±1mm）、重さは10g以上18g以下です。"
       },
       {
+        id: "norm_4",
         article: "第4条",
         question: "競技会に出場登録する際のライセンス等に関する規定として、正しいものはどれか。",
         choices: [
@@ -841,6 +1071,7 @@
         explanation: "第4条により、登録にはライセンスまたは連盟規則に沿った本人確認・連盟所属証明書類の提示が必要です。"
       },
       {
+        id: "norm_5",
         article: "第5条",
         question: "全国選手権および国際大会において、レーンを区画する場合のテラン最小寸法として正しいものはどれか。",
         choices: [
@@ -854,6 +1085,7 @@
         explanation: "第5条により、全国選手権および国際大会の最小寸法は長さ15m×幅4m（その他の大会は12m×3mを下回らない範囲）です。"
       },
       {
+        id: "norm_6",
         article: "第6条",
         question: "地面にサークルを描く場合の直径の範囲として、正しいものはどれか。",
         choices: [
@@ -867,6 +1099,7 @@
         explanation: "第6条により、描くサークルの直径は35cm以上50cm以下で、既製サークルは内径50cm（±2mm）です。"
       },
       {
+        id: "norm_7",
         article: "第7条",
         question: "ジュニアおよびシニアにおいて、投げられたビュットの有効距離（サークル内縁から）として正しいものはどれか。",
         choices: [
@@ -880,6 +1113,7 @@
         explanation: "第7条1)により、ジュニアおよびシニアのビュット有効距離はサークル内縁から6m以上10m以下です。"
       },
       {
+        id: "norm_8",
         article: "第8条",
         question: "投げられたビュットが、投球したチーム自身の競技者に止められた場合の扱いとして正しいものはどれか。",
         choices: [
@@ -893,6 +1127,7 @@
         explanation: "第8条により、投げられたビュットが自チームの競技者に止められた場合、相手チームが有効な位置に置きます。"
       },
       {
+        id: "norm_9",
         article: "第9条",
         question: "ジュニア・シニアの競技において、メーヌ中にビュットがサークルからどの程度の距離へ移動すると無効ビュットになるか。",
         choices: [
@@ -906,6 +1141,7 @@
         explanation: "第9条3)により、ジュニア・シニアではビュットがサークルから20m超または3m未満に移動すると無効ビュットになります。"
       },
       {
+        id: "norm_10",
         article: "第10条",
         question: "ビュットを投げようとする競技者が、着地点を確認するためにボールで地面を叩ける回数として正しいものはどれか。",
         choices: [
@@ -919,6 +1155,7 @@
         explanation: "第10条により、ビュットを投げようとする競技者は自分のボール1つで地面を最大3回まで叩いて着地点を確認できます。"
       },
       {
+        id: "norm_11",
         article: "第11条",
         question: "紛失したビュットまたはボールを探す際の制限時間として、正しいものはどれか。",
         choices: [
@@ -932,6 +1169,7 @@
         explanation: "第11条1)により、見つからないビュットまたはボールの捜索時間は最大5分間に制限されています。"
       },
       {
+        id: "norm_12",
         article: "第12条",
         question: "メーヌ中にビュットが自分の試合で投げられたボールによって動かされた場合、どのように扱うか。",
         choices: [
@@ -945,6 +1183,7 @@
         explanation: "第12条により、自試合で投げられたボールによってビュットが動かされた場合は有効です。"
       },
       {
+        id: "norm_13",
         article: "第13条",
         question: "ビュットが隣のテランに移動した際、次のメーヌはどこから再開するか。",
         choices: [
@@ -958,6 +1197,7 @@
         explanation: "第13条により、次のメーヌは割り当てられた自テランに戻り、移動時の位置から第7条に従ってビュットを投げます。"
       },
       {
+        id: "norm_14",
         article: "第14条",
         question: "メーヌ中にビュットが無効となり、両チームともまだ残球を持っている場合の扱いはどれか。",
         choices: [
@@ -971,6 +1211,7 @@
         explanation: "第14条1)により、両チームに残球がある状態でビュットが無効になった場合はメーヌ不成立となります。"
       },
       {
+        id: "norm_15",
         article: "第15条",
         question: "弾かれたビュットが、正規プレーエリア内で観客または審判によって止められた場合の扱いはどれか。",
         choices: [
@@ -984,6 +1225,7 @@
         explanation: "第15条1)により、弾かれたビュットが観客または審判に止められた場合は、その位置のまま残ります。"
       },
       {
+        id: "norm_16",
         article: "第16条",
         question: "メーヌの最初のボールを投げるチームとして、正しいものはどれか。",
         choices: [
@@ -997,6 +1239,7 @@
         explanation: "第16条により、メーヌの第1球はくじ勝ちチームまたは直前のメーヌで得点したチームが投げます。"
       },
       {
+        id: "norm_17",
         article: "第17条",
         question: "競技者がボールを投げようとしているときの観客や競技者の静粛義務について、正しいものはどれか。",
         choices: [
@@ -1010,6 +1253,7 @@
         explanation: "第17条により、規定の投球時間中は競技者と観客が完全な静粛を守らなければなりません。"
       },
       {
+        id: "norm_18",
         article: "第18条",
         question: "メーヌ中にマークされたテランの外へ出たボールの原則的な扱いとして、正しいものはどれか。",
         choices: [
@@ -1023,6 +1267,7 @@
         explanation: "第18条により、メーヌ中にマークされたテラン外へ出たボールは、第19条に該当しない限り有効です。"
       },
       {
+        id: "norm_19",
         article: "第19条",
         question: "ボールが境界線上にまたがって止まっている場合、無効球と判定されるのはどの状態か。",
         choices: [
@@ -1036,6 +1281,7 @@
         explanation: "第19条により、境界線にまたがっているボールは有効であり、真上から見て完全に越えた場合に無効球となります。"
       },
       {
+        id: "norm_20",
         article: "第20条",
         question: "ポワンテされたボールが、相手チームの競技者によって偶然止められた場合の扱いはどれか。",
         choices: [
@@ -1049,6 +1295,7 @@
         explanation: "第20条により、相手競技者が偶然止めたポワンテ球は、投げ直すか停止位置のままにするかを競技者が選べます。"
       },
       {
+        id: "norm_21",
         article: "第21条",
         question: "ビュットまたはボールを投げるために各競技者に認められている最大時間として、正しいものはどれか。",
         choices: [
@@ -1062,6 +1309,7 @@
         explanation: "第21条により、ビュットおよびボールの投球には最大1分間の制限時間が設けられています。"
       },
       {
+        id: "norm_22",
         article: "第22条",
         question: "静止しているボールが、同じ試合で投げられた別のボールによって動かされた場合の扱いはどれか。",
         choices: [
@@ -1075,6 +1323,7 @@
         explanation: "第22条により、同じ試合で投げられたボールによって動かされたボールは、新しい位置のまま残ります。"
       },
       {
+        id: "norm_23",
         article: "第23条",
         question: "他人のボールを誤って投げる違反が、同一試合中に2回目発生した場合の扱いはどれか。",
         choices: [
@@ -1088,6 +1337,7 @@
         explanation: "第23条により、同一試合で2回目に他人のボールを投げた場合、そのボールは失格となり、動かしたものは戻します。"
       },
       {
+        id: "norm_24",
         article: "第24条",
         question: "規則に反して投げられたボール（第35条に個別段階罰則があるものを除く）について、相手チームが持つ権利はどれか。",
         choices: [
@@ -1101,6 +1351,7 @@
         explanation: "第24条により、規則違反で投げられたボールは原則無効ですが、相手チームはアドバンテージを適用して有効と宣言できます。"
       },
       {
+        id: "norm_25",
         article: "第25条",
         question: "計測の際に邪魔なボールや障害物を取り除けない場合、どのように計測を行うか。",
         choices: [
@@ -1114,6 +1365,7 @@
         explanation: "第25条により、ボールや障害物を取り除けない場合は、キャリパー等の器具を用いて計測します。"
       },
       {
+        id: "norm_26",
         article: "第26条",
         question: "ポイントの計測において禁止されている行為として、正しいものはどれか。",
         choices: [
@@ -1127,6 +1379,7 @@
         explanation: "第26条により、計測は適切な器具で行う必要があり、足で計測することは禁止されています。"
       },
       {
+        id: "norm_27",
         article: "第27条",
         question: "チームメイトにまだ残球がある状態で、競技者が自分のボールをプレーエリアから拾い上げた場合どうなるか。",
         choices: [
@@ -1140,6 +1393,7 @@
         explanation: "第27条により、パートナーに残球があるのに自分のボールを拾い上げた競技者は、残りのボールを投げられません。"
       },
       {
+        id: "norm_28",
         article: "第28条",
         question: "ポイント計測中に、審判が誤ってビュットやボールを動かしてしまった場合の扱いはどれか。",
         choices: [
@@ -1153,6 +1407,7 @@
         explanation: "第28条により、計測中に審判がビュットやボールを動かした場合は、審判が公平な判断を下します。"
       },
       {
+        id: "norm_29",
         article: "第29条",
         question: "メーヌ完了時に正規プレーエリア内にボールが1球も残っていない場合、そのメーヌはどうなるか。",
         choices: [
@@ -1166,6 +1421,7 @@
         explanation: "第29条末項により、メーヌ終了時に正規プレーエリア内にボールが1球も残っていない場合は、メーヌは不成立となります。"
       },
       {
+        id: "norm_30",
         article: "第30条",
         question: "ポイント計測の前に、ボールやビュットに付着した異物を取り除く目的・規定として正しいものはどれか。",
         choices: [
@@ -1179,6 +1435,7 @@
         explanation: "第30条により、ボールやビュットに付着した異物はポイント計測前に取り除く必要があります。"
       },
       {
+        id: "norm_31",
         article: "第31条",
         question: "競技中の異議申し立てはどこに対して行うべきか。",
         choices: [
@@ -1192,6 +1449,7 @@
         explanation: "第31条により、異議申し立ては審判に対して行う必要があり、試合終了後は受け付けられません。"
       },
       {
+        id: "norm_32",
         article: "第32条",
         question: "試合の開始または再開から何分経過してもテランに現れないチームは、大会から失格となるか。",
         choices: [
@@ -1205,6 +1463,7 @@
         explanation: "第32条により、開始または再開から30分以内にプレーエリアに現れないチームは大会から失格となります。"
       },
       {
+        id: "norm_33",
         article: "第33条",
         question: "試合開始から30分を超えて遅刻した競技者が到着した場合の原則的な扱いはどれか。",
         choices: [
@@ -1218,6 +1477,7 @@
         explanation: "第33条により、試合開始から30分を超えて遅刻した競技者はその試合の出場権を失います（チーム勝利時の次戦参加やリーグ戦等の規定あり）。"
       },
       {
+        id: "norm_34",
         article: "第34条",
         question: "大会開始前に競技者を交代する場合、交代要員に求められる条件はどれか。",
         choices: [
@@ -1231,6 +1491,7 @@
         explanation: "第34条により、交代要員はその大会で他のチームにすでに登録されていないことが条件です。"
       },
       {
+        id: "norm_35",
         article: "第35条",
         question: "第35条の罰則において、「投げられた、またはこれから投げるボールの無効」を示すカードの色はどれか。",
         choices: [
@@ -1244,6 +1505,7 @@
         explanation: "第35条により、イエローカードは警告、オレンジカードはボールの無効、レッドカードはその試合からの除外を示します。"
       },
       {
+        id: "norm_36",
         article: "第36条",
         question: "悪天候による試合停止や不可抗力による大会中止を決定できる権限を持つのは誰か。",
         choices: [
@@ -1257,6 +1519,7 @@
         explanation: "第36条により、悪天候時の試合停止や不可抗力による大会中止は、ジュリーや組織委員会と協議のうえ審判が決定します。"
       },
       {
+        id: "norm_37",
         article: "第37条",
         question: "第37条が想定している状況として、最も適切なものはどれか。",
         choices: [
@@ -1270,6 +1533,7 @@
         explanation: "第37条は、次ラウンド開始合図後に前ラウンドの未完了試合が残り、円滑な進行が難しくなった場合の対応を定めています。"
       },
       {
+        id: "norm_38",
         article: "第38条",
         question: "第38条「スポーツマンシップの欠如」に該当する行為として、正しいものはどれか。",
         choices: [
@@ -1283,6 +1547,7 @@
         explanation: "第38条により、試合中の口論や観客・主催者・審判への敬意を欠く行為はスポーツマンシップの欠如として大会除外の対象になります。"
       },
       {
+        id: "norm_39",
         article: "第39条",
         question: "安全上の理由から競技者に求められている靴の規定として、正しいものはどれか。",
         choices: [
@@ -1296,6 +1561,7 @@
         explanation: "第39条により、安全上の理由から、競技者はつま先とかかとを完全に覆う靴を着用しなければなりません。"
       },
       {
+        id: "norm_40",
         article: "第40条",
         question: "有効または停止中のライセンスを持つ観客が、プレーエリアでトラブルを起こした場合の対応として正しいものはどれか。",
         choices: [
@@ -1309,6 +1575,7 @@
         explanation: "第40条により、ライセンス所持観客がプレーエリアで問題を起こした場合、審判が連盟執行部へ報告し、規律委員会で処分が決定されます。"
       },
       {
+        id: "norm_41",
         article: "第41条",
         question: "ジュリーを構成する人数として、正しいものはどれか。",
         choices: [
@@ -1323,8 +1590,110 @@
       }
     ];
 
-    let currentMode = "oral5";
+    const ALL_QUESTIONS = [...ORAL5_QUESTIONS, ...NORMAL_QUESTIONS];
+    const STORAGE_KEY = "petanque_rules_quiz_app_v1";
+
+    let appState = {
+      users: ["ゲスト"],
+      currentUser: "ゲスト",
+      flags: { "ゲスト": [] }
+    };
+
+    let selectedStartMode = "oral5";
     let currentQuestions = [];
+    let isGraded = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.users) && parsed.users.length > 0) {
+            appState = parsed;
+          }
+        }
+      } catch (e) {
+        console.warn("localStorage load failed", e);
+      }
+      if (!appState.flags[appState.currentUser]) {
+        appState.flags[appState.currentUser] = [];
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn("localStorage save failed", e);
+      }
+    }
+
+    function registerUser() {
+      const input = document.getElementById("newUserName");
+      const name = input.value.trim();
+      if (!name) {
+        alert("ユーザー名を入力してください。");
+        return;
+      }
+      if (!appState.users.includes(name)) {
+        appState.users.push(name);
+      }
+      if (!appState.flags[name]) {
+        appState.flags[name] = [];
+      }
+      appState.currentUser = name;
+      input.value = "";
+      saveState();
+      renderStartPage();
+    }
+
+    function switchUser(name) {
+      appState.currentUser = name;
+      if (!appState.flags[name]) {
+        appState.flags[name] = [];
+      }
+      saveState();
+      renderStartPage();
+    }
+
+    function clearCurrentUserFlags() {
+      const list = appState.flags[appState.currentUser] || [];
+      if (list.length === 0) {
+        alert("現在、印が付いている問題はありません。");
+        return;
+      }
+      if (confirm(`${appState.currentUser} さんの印（${list.length}問）をすべて解除しますか？`)) {
+        appState.flags[appState.currentUser] = [];
+        saveState();
+        renderStartPage();
+      }
+    }
+
+    function selectStartMode(mode) {
+      selectedStartMode = mode;
+      ["oral5", "normal", "flagged"].forEach(m => {
+        document.getElementById(`start-mode-${m}`).classList.toggle("active", m === mode);
+      });
+    }
+
+    function renderStartPage() {
+      const userListEl = document.getElementById("userList");
+      userListEl.innerHTML = "";
+
+      appState.users.forEach(u => {
+        const count = (appState.flags[u] || []).length;
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "user-chip" + (u === appState.currentUser ? " active" : "");
+        chip.textContent = `${u}（印:${count}）`;
+        chip.onclick = () => switchUser(u);
+        userListEl.appendChild(chip);
+      });
+
+      const currentFlags = appState.flags[appState.currentUser] || [];
+      document.getElementById("currentUserLabel").textContent = appState.currentUser;
+      document.getElementById("flaggedCountLabel").textContent = `${currentFlags.length} 問`;
+    }
 
     function shuffle(array) {
       const arr = [...array];
@@ -1335,24 +1704,52 @@
       return arr;
     }
 
-    function setMode(mode) {
-      currentMode = mode;
-      document.getElementById("mode-oral5").classList.toggle("active", mode === "oral5");
-      document.getElementById("mode-normal").classList.toggle("active", mode === "normal");
+    function startQuizFromHome() {
+      if (selectedStartMode === "flagged") {
+        const flaggedIds = appState.flags[appState.currentUser] || [];
+        if (flaggedIds.length === 0) {
+          alert("まだ印が付いている問題がありません。演習中に「わからない（印を付ける）」を押してから復習できます。");
+          return;
+        }
+      }
+      document.getElementById("startPage").classList.add("hidden");
+      document.getElementById("quizPage").classList.remove("hidden");
       initQuestions(true);
     }
 
-    function initQuestions(pickNew = true) {
-      if (pickNew || currentQuestions.length === 0) {
-        const sourcePool = currentMode === "oral5" ? ORAL5_QUESTIONS : NORMAL_QUESTIONS;
-        const selected = shuffle(sourcePool).slice(0, 10);
+    function goHome() {
+      document.getElementById("quizPage").classList.add("hidden");
+      document.getElementById("startPage").classList.remove("hidden");
+      renderStartPage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
+    function initQuestions(pickNew = true) {
+      isGraded = false;
+      if (pickNew || currentQuestions.length === 0) {
+        let sourcePool = [];
+        if (selectedStartMode === "oral5") {
+          sourcePool = ORAL5_QUESTIONS;
+        } else if (selectedStartMode === "normal") {
+          sourcePool = NORMAL_QUESTIONS;
+        } else {
+          const flaggedIds = appState.flags[appState.currentUser] || [];
+          sourcePool = ALL_QUESTIONS.filter(q => flaggedIds.includes(q.id));
+          if (sourcePool.length === 0) {
+            alert("印が付いている問題がなくなったため、スタートページへ戻ります。");
+            goHome();
+            return;
+          }
+        }
+
+        const selected = shuffle(sourcePool).slice(0, 10);
         currentQuestions = selected.map(q => {
           const indexedChoices = q.choices.map((text, idx) => ({
             text,
             isCorrect: idx === q.answer
           }));
           return {
+            id: q.id,
             article: q.article,
             question: q.question,
             choices: shuffle(indexedChoices),
@@ -1363,17 +1760,50 @@
       renderQuiz();
     }
 
+    function isFlagged(questionId) {
+      const list = appState.flags[appState.currentUser] || [];
+      return list.includes(questionId);
+    }
+
+    function toggleFlag(qIdx) {
+      const q = currentQuestions[qIdx];
+      if (!q) return;
+      const list = appState.flags[appState.currentUser] || [];
+      const pos = list.indexOf(q.id);
+      if (pos === -1) {
+        list.push(q.id);
+      } else {
+        list.splice(pos, 1);
+      }
+      appState.flags[appState.currentUser] = list;
+      saveState();
+
+      const card = document.getElementById(`q-card-${qIdx}`);
+      const btn = document.getElementById(`flag-btn-${qIdx}`);
+      const active = list.includes(q.id);
+      card.classList.toggle("flagged", active);
+      btn.classList.toggle("active", active);
+      btn.textContent = active ? "★ 要復習（印あり）" : "☆ わからない（印を付ける）";
+    }
+
     function renderQuiz() {
       const quizArea = document.getElementById("quizArea");
       quizArea.innerHTML = "";
       document.getElementById("resultBox").classList.remove("show");
-      const modeLabel = currentMode === "oral5" ? "口頭試問（5択）" : "通常問題";
-      document.getElementById("statusBadge").textContent = `${modeLabel} ・ 全10問 ・ 未採点`;
+
+      const modeMap = {
+        oral5: "口頭試問（5択）",
+        normal: "通常問題",
+        flagged: "印付き問題復習"
+      };
+      document.getElementById("userBadge").textContent = `ユーザー：${appState.currentUser}`;
+      document.getElementById("statusBadge").textContent = `${modeMap[selectedStartMode]} ・ 全${currentQuestions.length}問 ・ 未採点`;
       document.getElementById("gradeBtn").disabled = false;
 
       currentQuestions.forEach((q, qIdx) => {
+        const flagged = isFlagged(q.id);
         const card = document.createElement("div");
-        card.className = "q-card";
+        card.className = "q-card" + (flagged ? " flagged" : "");
         card.id = `q-card-${qIdx}`;
 
         const choicesHtml = q.choices.map((c, cIdx) => `
@@ -1383,15 +1813,24 @@
           </label>
         `).join("");
 
+        const correctChoiceIndex = q.choices.findIndex(c => c.isCorrect);
+        const correctChoiceText = q.choices[correctChoiceIndex].text;
+
         card.innerHTML = `
           <div class="q-header">
-            <span class="q-num">第 ${qIdx + 1} 問</span>
-            <span class="q-art">${q.article}</span>
+            <div class="q-header-left">
+              <span class="q-num">第 ${qIdx + 1} 問</span>
+              <span class="q-art">${q.article}</span>
+            </div>
+            <button type="button" class="flag-btn ${flagged ? "active" : ""}" id="flag-btn-${qIdx}" onclick="toggleFlag(${qIdx})">
+              ${flagged ? "★ 要復習（印あり）" : "☆ わからない（印を付ける）"}
+            </button>
           </div>
           <p class="q-text">${q.question}</p>
           <div class="choices">${choicesHtml}</div>
           <div class="explanation" id="exp-${qIdx}">
-            <strong>【解説】</strong>${q.explanation}
+            <div class="answer-summary-line">【正解】${correctChoiceIndex + 1}. ${correctChoiceText}</div>
+            <div><strong>【解説】</strong>${q.explanation}</div>
           </div>
         `;
         quizArea.appendChild(card);
@@ -1401,6 +1840,7 @@
     function gradeQuiz() {
       let score = 0;
       let unanswered = 0;
+      const total = currentQuestions.length;
 
       currentQuestions.forEach((q, qIdx) => {
         const selected = document.querySelector(`input[name="q_${qIdx}"]:checked`);
@@ -1412,6 +1852,8 @@
           return;
         }
       }
+
+      isGraded = true;
 
       currentQuestions.forEach((q, qIdx) => {
         const selected = document.querySelector(`input[name="q_${qIdx}"]:checked`);
@@ -1436,13 +1878,13 @@
         document.getElementById(`exp-${qIdx}`).classList.add("show");
       });
 
-      document.getElementById("scoreText").textContent = `${score} / 10 問正解`;
-      document.getElementById("statusBadge").textContent = `採点完了：${score} / 10 問正解`;
+      document.getElementById("scoreText").textContent = `${score} / ${total} 問正解`;
+      document.getElementById("statusBadge").textContent = `採点完了：${score} / ${total} 問正解`;
 
       let comment = "";
-      if (score === 10) comment = "全問正解です！第1条〜第41条までしっかり押さえられています。";
-      else if (score >= 8) comment = "高得点です！紛らわしい選択肢と条文条件の違いを確認しておきましょう。";
-      else comment = "解説を確認して、規定の数値や裁定ポイントを復習しましょう。";
+      if (score === total) comment = "全問正解です！第1条〜第41条までしっかり押さえられています。";
+      else if (score >= Math.ceil(total * 0.8)) comment = "高得点です！迷った問題や間違えた問題には「★ 要復習」の印を付けておきましょう。";
+      else comment = "解説を確認して、迷った問題には「★ 要復習」の印を付けてスタートページから復習しましょう。";
 
       document.getElementById("scoreComment").textContent = comment;
       document.getElementById("resultBox").classList.add("show");
@@ -1455,7 +1897,8 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    initQuestions(true);
+    loadState();
+    renderStartPage();
   </script>
 </body>
 </html>
